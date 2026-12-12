@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – Bloom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ── AUTH PAGE ── */
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 108px);
+    }
+
+    /* ── LEFT PANEL ── */
+    .auth-left {
+      background: linear-gradient(135deg, var(--secondary) 0%, #1e3a5f 50%, var(--primary-dark) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 60px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-left::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230ea5e9' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .auth-brand {
+      margin-bottom: 48px;
+      text-align: center;
+      position: relative;
+    }
+    .auth-brand .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; font-weight: 700;
+      color: #fff;
+    }
+    .auth-brand .logo span { color: var(--primary); }
+    .auth-brand p {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+    .auth-features { position: relative; width: 100%; max-width: 320px; }
+    .auth-feature {
+      display: flex; align-items: flex-start; gap: 16px;
+      margin-bottom: 28px;
+    }
+    .auth-feature-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(14,165,233,0.15);
+      border: 1px solid rgba(14,165,233,0.3);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary); font-size: 18px;
+    }
+    .auth-feature h4 { color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .auth-feature p  { color: rgba(255,255,255,0.5); font-size: 13px; line-height: 1.5; }
+
+    /* ── RIGHT PANEL ── */
+    .auth-right {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 60px 48px;
+      background: #fff;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    /* ── TAB SWITCHER ── */
+    .auth-tabs {
+      display: flex;
+      background: var(--gray);
+      border-radius: 50px;
+      padding: 4px;
+      margin-bottom: 36px;
+    }
+    .auth-tab {
+      flex: 1; text-align: center;
+      padding: 10px 0;
+      border-radius: 50px;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer; border: none;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-light);
+      background: transparent;
+      transition: var(--transition);
+    }
+    .auth-tab.active {
+      background: #fff;
+      color: var(--secondary);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+
+    /* ── FORM ── */
+    .auth-form { display: flex; flex-direction: column; gap: 18px; }
+    .auth-form h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: var(--secondary);
+      margin-bottom: 6px;
+    }
+    .auth-form .subtitle { color: var(--text-light); font-size: 14px; margin-bottom: 8px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group label {
+      font-size: 13px; font-weight: 600; color: var(--secondary);
+    }
+    .form-input-wrap { position: relative; }
+    .form-input-wrap i {
+      position: absolute; left: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light); font-size: 15px;
+    }
+    .form-input-wrap input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px; color: var(--secondary);
+      background: var(--gray);
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-input-wrap input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(14,165,233,0.12);
+    }
+    .toggle-pass {
+      position: absolute; right: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light); font-size: 15px;
+      cursor: pointer; background: none; border: none;
+      padding: 0; transition: color 0.2s;
+    }
+    .toggle-pass:hover { color: var(--primary); }
+
+    /* ── EXTRAS ── */
+    .form-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px;
+    }
+    .form-check { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text); }
+    .form-check input[type="checkbox"] { accent-color: var(--primary); width: 15px; height: 15px; }
+    .forgot-link { color: var(--primary); font-weight: 500; font-size: 13px; transition: color 0.2s; }
+    .forgot-link:hover { color: var(--primary-dark); }
+
+    /* ── SUBMIT BTN ── */
+    .auth-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 6px 24px rgba(14,165,233,0.35);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .auth-submit:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(14,165,233,0.45); }
+
+    /* ── DIVIDER ── */
+    .auth-divider {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 12px; color: var(--text-light);
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: ''; flex: 1;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── SOCIAL BTNS ── */
+    .social-btns { display: flex; gap: 12px; }
+    .social-btn {
+      flex: 1;
+      padding: 11px 0;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff; color: var(--secondary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 500;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: var(--transition);
+    }
+    .social-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .social-btn img { width: 18px; height: 18px; }
+
+    /* ── SUCCESS MSG ── */
+    .auth-success {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+    .auth-success i { color: #22c55e; font-size: 24px; margin-bottom: 8px; display: block; }
+    .auth-success p { color: #166534; font-size: 14px; font-weight: 500; }
+
+    /* ── ERROR MSG ── */
+    .form-error {
+      display: none;
+      color: #e8607a; font-size: 12px;
+      margin-top: -8px;
+    }
+
+    @media (max-width: 768px) {
+      .auth-main { grid-template-columns: 1fr; }
+      .auth-left { display: none; }
+      .auth-right { padding: 40px 24px; min-height: calc(100vh - 108px); }
+    }
+  </style>
+</head>
+<body class="auth-page">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <span>🚚 Free shipping on orders over ₹750 | Use code: <strong>BLOOM20</strong></span>
+    <div class="topbar-right">
+      <a href="#">Track Order</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="guest.html#home">Home</a></li>
+      <li><a href="guest.html#products">Shop</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+  </div>
+</nav>
+
+<!-- AUTH MAIN -->
+<main class="auth-main">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="logo">Bloom<span>.</span></div>
+      <p>Premium Sneaker Store</p>
+    </div>
+    <div class="auth-features">
+      <div class="auth-feature">
+        <div class="auth-feature-icon"><i class="fas fa-shipping-fast"></i></div>
+        <div>
+          <h4>Free Express Shipping</h4>
+          <p>On all orders above ₹75</p>
+        </div>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <h4>Secure Payments</h4>
+          <p>100% safe & encrypted checkout</p>
+        </div>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon"><i class="fas fa-undo-alt"></i></div>
+        <div>
+          <h4>Easy Returns</h4>
+          <p>30-day hassle-free returns</p>
+        </div>
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon"><i class="fas fa-tag"></i></div>
+        <div>
+          <h4>Exclusive Member Deals</h4>
+          <p>Save up to 40% on new arrivals</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <!-- TAB SWITCHER -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="signin">Sign In</button>
+        <button class="auth-tab" data-tab="signup">Create Account</button>
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="auth-success" id="authSuccess">
+        <i class="fas fa-check-circle"></i>
+        <p id="successMsg">Welcome back! Redirecting…</p>
+      </div>
+
+      <!-- ── SIGN IN FORM ── -->
+      <div id="signinForm">
+        <div class="auth-form">
+          <div>
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Sign in to your Bloom account</p>
+          </div>
+
+          <div class="form-group">
+            <label for="signinEmail">Email Address</label>
+            <div class="form-input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="signinEmail" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <span class="form-error" id="signinEmailErr">Please enter a valid email.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="signinPass">Password</label>
+            <div class="form-input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="signinPass" placeholder="Enter your password" autocomplete="current-password" />
+              <button class="toggle-pass" type="button" onclick="togglePass('signinPass',this)">
+                <i class="far fa-eye"></i>
+              </button>
+            </div>
+            <span class="form-error" id="signinPassErr">Password is required.</span>
+          </div>
+
+          <div class="form-row">
+            <label class="form-check">
+              <input type="checkbox" id="rememberMe" /> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+          </div>
+
+          <button class="auth-submit" id="signinBtn" onclick="handleSignIn()">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+
+          <div class="auth-divider">or continue with</div>
+
+          <div class="social-btns">
+            <button class="social-btn" onclick="socialLogin('Google')">
+              <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" />
+              Google
+            </button>
+            <button class="social-btn" onclick="socialLogin('Apple')">
+              <i class="fab fa-apple" style="font-size:18px;"></i> Apple
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SIGN UP FORM ── -->
+      <div id="signupForm" style="display:none;">
+        <div class="auth-form">
+          <div>
+            <h2>Create Account</h2>
+            <p class="subtitle">Join Bloom for exclusive deals & offers</p>
+          </div>
+
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <div class="form-input-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" id="signupName" placeholder="Your full name" autocomplete="name" />
+            </div>
+            <span class="form-error" id="signupNameErr">Name is required.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <div class="form-input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <span class="form-error" id="signupEmailErr">Please enter a valid email.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPass">Password</label>
+            <div class="form-input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="signupPass" placeholder="Min. 8 characters" autocomplete="new-password" />
+              <button class="toggle-pass" type="button" onclick="togglePass('signupPass',this)">
+                <i class="far fa-eye"></i>
+              </button>
+            </div>
+            <span class="form-error" id="signupPassErr">Password must be at least 8 characters.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="signupConfirm">Confirm Password</label>
+            <div class="form-input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="signupConfirm" placeholder="Repeat your password" autocomplete="new-password" />
+              <button class="toggle-pass" type="button" onclick="togglePass('signupConfirm',this)">
+                <i class="far fa-eye"></i>
+              </button>
+            </div>
+            <span class="form-error" id="signupConfirmErr">Passwords do not match.</span>
+          </div>
+
+          <label class="form-check" style="font-size:13px;">
+            <input type="checkbox" id="agreeTerms" />
+            I agree to the <a href="#" style="color:var(--primary);">Terms &amp; Conditions</a>
+          </label>
+
+          <button class="auth-submit" onclick="handleSignUp()">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+
+          <div class="auth-divider">or sign up with</div>
+
+          <div class="social-btns">
+            <button class="social-btn" onclick="socialLogin('Google')">
+              <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" />
+              Google
+            </button>
+            <button class="social-btn" onclick="socialLogin('Apple')">
+              <i class="fab fa-apple" style="font-size:18px;"></i> Apple
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script src="bloom-api.js"></script>
+<script src="script.js"></script>
+<script>
+  // ── TAB SWITCHING ──
+  document.querySelectorAll('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const which = tab.dataset.tab;
+      document.getElementById('signinForm').style.display = which === 'signin' ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = which === 'signup' ? 'block' : 'none';
+      document.getElementById('authSuccess').style.display = 'none';
+    });
+  });
+
+  // ── TOGGLE PASSWORD VISIBILITY ──
+  function togglePass(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    const icon = btn.querySelector('i');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+      inp.type = 'password';
+      icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+  }
+
+  // ── HELPERS ──
+  function showError(id, show) {
+    document.getElementById(id).style.display = show ? 'block' : 'none';
+  }
+  function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+  function showSuccess(msg) {
+    const el = document.getElementById('authSuccess');
+    document.getElementById('successMsg').textContent = msg;
+    el.style.display = 'block';
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ── SIGN IN HANDLER ──
+  async function handleSignIn() {
+    const email = document.getElementById('signinEmail').value.trim();
+    const pass  = document.getElementById('signinPass').value;
+    let valid = true;
+
+    showError('signinEmailErr', !isValidEmail(email));
+    if (!isValidEmail(email)) valid = false;
+
+    showError('signinPassErr', !pass);
+    if (!pass) valid = false;
+
+    if (!valid) return;
+
+    const btn = document.getElementById('signinBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In…';
+
+    try {
+      const data = await BloomAPI.login(email, pass);
+      showSuccess(`Welcome back, ${data.user.name}! Redirecting…`);
+      const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+      setTimeout(() => { window.location.href = redirectTo; }, 1500);
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+      showToast(err.message || 'Login failed. Please try again.');
+    }
+  }
+
+  // ── SIGN UP HANDLER ──
+  async function handleSignUp() {
+    const name    = document.getElementById('signupName').value.trim();
+    const email   = document.getElementById('signupEmail').value.trim();
+    const pass    = document.getElementById('signupPass').value;
+    const confirm = document.getElementById('signupConfirm').value;
+    const agreed  = document.getElementById('agreeTerms').checked;
+    let valid = true;
+
+    showError('signupNameErr', !name);
+    if (!name) valid = false;
+
+    showError('signupEmailErr', !isValidEmail(email));
+    if (!isValidEmail(email)) valid = false;
+
+    showError('signupPassErr', pass.length < 8);
+    if (pass.length < 8) valid = false;
+
+    showError('signupConfirmErr', pass !== confirm);
+    if (pass !== confirm) valid = false;
+
+    if (!agreed) { showToast('Please agree to the Terms & Conditions'); return; }
+    if (!valid) return;
+
+    const btn = document.querySelector('.auth-submit');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account…';
+
+    try {
+      const data = await BloomAPI.register(name, email, pass);
+      showSuccess(`Account created! Welcome to Bloom, ${data.user.name} 🎉`);
+      const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+      setTimeout(() => { window.location.href = redirectTo; }, 2000);
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+      showToast(err.message || 'Registration failed. Please try again.');
+    }
+  }
+
+  // ── SOCIAL LOGIN ──
+  function socialLogin(provider) {
+    showToast(`Connecting to ${provider}…`);
+    setTimeout(() => {
+      showSuccess(`Signed in with ${provider}! Redirecting…`);
+      const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
+      setTimeout(() => { window.location.href = redirectTo; }, 1500);
+    }, 900);
+  }
+
+  // Enter key support
+  ['signinEmail','signinPass'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSignIn();
+    });
+  });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product – Bloom</title>
+  <meta name="description" content="View product details at Bloom – Premium Sneaker Store." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <span>🚚 Free shipping on orders over ₹750 | Use code: <strong>BLOOM20</strong></span>
+    <div class="topbar-right">
+      <a href="#">Track Order</a>
+      <a href="#">Help</a>
+      <a href="#"><i class="fas fa-globe"></i> EN</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#categories">Categories</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="search.html" class="nav-icon" title="Search"><i class="fas fa-search"></i></a>
+      <a href="wishlist.html" class="nav-icon" title="Wishlist"><i class="far fa-heart"></i></a>
+      <a href="cart.html" class="nav-icon" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        
+      </a>
+      <div id="navUserArea"></div>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  <a href="index.html#home" class="mobile-link">Home</a>
+  <a href="index.html#categories" class="mobile-link">Categories</a>
+  <a href="index.html#products" class="mobile-link">Shop</a>
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+  <div id="mobileUserArea"></div>
+</div>
+
+<!-- PRODUCT DETAIL — populated by script.js -->
+<div id="productDetailSection" class="section" style="background:#fff;"></div>
+
+<!-- RELATED PRODUCTS — populated by script.js -->
+<section id="relatedSection" class="section"></section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+        <p>Your one-stop destination for premium sneakers. Style, comfort, and quality — delivered to your door.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#categories">Categories</a></li>
+          <li><a href="index.html#products">Shop</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Live Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@bloomstore.com"><i class="fas fa-envelope" style="width:16px;"></i> hello@bloomstore.com</a></li>
+          <li><a href="tel:+18001234567"><i class="fas fa-phone" style="width:16px;"></i> +1 800 123 4567</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt" style="width:16px;"></i> 42 Fashion Ave, NY 10001</a></li>
+          <li style="margin-top:16px;font-size:13px;color:#666;">Mon–Fri: 9am – 6pm EST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span class="copyright-year"></span> <a href="index.html">Bloom Store</a>. All rights reserved. Crafted with ❤️</p>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fab fa-cc-apple-pay"></i>
+        <i class="fab fa-cc-stripe"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="bloom-api.js"></script>
+<script src="script.js"></script>
+
+<script>
+// AUTH-AWARE NAV
+(function() {
+  var bloomUser = null;
+  try { bloomUser = JSON.parse(localStorage.getItem("bloomUser")); } catch(e) {}
+  var navArea = document.getElementById("navUserArea");
+  var mobileArea = document.getElementById("mobileUserArea");
+  if (bloomUser && bloomUser.email) {
+    var name = bloomUser.name || bloomUser.email.split("@")[0];
+    var initial = name.charAt(0).toUpperCase();
+    if (navArea) navArea.innerHTML = "<a href='profile.html' style='display:flex;align-items:center;gap:9px;text-decoration:none;padding:6px 14px;border-radius:50px;border:2px solid var(--primary);background:var(--light);'><div style='width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;'>" + initial + "</div><span style='font-size:13px;font-weight:600;color:var(--secondary);'>" + name + "</span></a>";
+    if (mobileArea) mobileArea.innerHTML = "<a href='profile.html' class='btn btn-primary' style='width:fit-content;'>My Profile</a>";
+  } else {
+    if (navArea) navArea.innerHTML = "<a href='signin.html' class='btn btn-primary' style='padding:10px 22px;font-size:13px;'>Sign In</a>";
+    if (mobileArea) mobileArea.innerHTML = "<a href='signin.html' class='btn btn-primary' style='width:fit-content;'>Sign In</a>";
+  }
+})();
+</script>
+<script>
+// SYNC CART BADGE FROM LOCALSTORAGE (derived from bloomCart array)
+(function() {
+  var cnt = 0;
+  try { cnt = (JSON.parse(localStorage.getItem('bloomCart')) || []).reduce(function(s,i){ return s + (i.qty||1); }, 0); } catch(e) {}
+  var badge = document.querySelector('.nav-badge');
+  if (badge) badge.textContent = cnt;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product – Bloom</title>
+  <meta name="description" content="View product details at Bloom – Premium Sneaker Store." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <span>🚚 Free shipping on orders over ₹750 | Use code: <strong>BLOOM20</strong></span>
+    <div class="topbar-right">
+      <a href="#">Track Order</a>
+      <a href="#">Help</a>
+      <a href="#"><i class="fas fa-globe"></i> EN</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="guest.html" class="nav-logo">Bloom<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="guest.html#home">Home</a></li>
+      <li><a href="guest.html#categories">Categories</a></li>
+      <li><a href="guest.html#products">Shop</a></li>
+      <li><a href="guest.html#about">About</a></li>
+      <li><a href="guest.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="guest-search.html" class="nav-icon" title="Search"><i class="fas fa-search"></i></a>
+      <a href="signin.html?redirect=wishlist.html" class="nav-icon" title="Wishlist"><i class="far fa-heart"></i></a>
+      <a href="guest-cart.html" class="nav-icon" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        
+      </a>
+      <a href="signin.html" class="btn btn-primary" style="padding:10px 22px;font-size:13px;">Sign In</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  <a href="guest.html#home" class="mobile-link">Home</a>
+  <a href="guest.html#categories" class="mobile-link">Categories</a>
+  <a href="guest.html#products" class="mobile-link">Shop</a>
+  <a href="guest.html#about" class="mobile-link">About</a>
+  <a href="guest.html#contact" class="mobile-link">Contact</a>
+  <a href="signin.html" class="btn btn-primary" style="width:fit-content;">Sign In</a>
+</div>
+
+<!-- PRODUCT DETAIL — populated by script.js -->
+<div id="productDetailSection" class="section" style="background:#fff;"></div>
+
+<!-- RELATED PRODUCTS — populated by script.js -->
+<section id="relatedSection" class="section"></section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="guest.html" class="nav-logo">Bloom<span>.</span></a>
+        <p>Your one-stop destination for premium sneakers. Style, comfort, and quality — delivered to your door.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="guest.html#home">Home</a></li>
+          <li><a href="guest.html#categories">Categories</a></li>
+          <li><a href="guest.html#products">Shop</a></li>
+          <li><a href="guest.html#about">About Us</a></li>
+          <li><a href="guest.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Live Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@bloomstore.com"><i class="fas fa-envelope" style="width:16px;"></i> hello@bloomstore.com</a></li>
+          <li><a href="tel:+18001234567"><i class="fas fa-phone" style="width:16px;"></i> +1 800 123 4567</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt" style="width:16px;"></i> 42 Fashion Ave, NY 10001</a></li>
+          <li style="margin-top:16px;font-size:13px;color:#666;">Mon–Fri: 9am – 6pm EST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span class="copyright-year"></span> <a href="guest.html">Bloom Store</a>. All rights reserved. Crafted with ❤️</p>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fab fa-cc-apple-pay"></i>
+        <i class="fab fa-cc-stripe"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// GUEST: override add-to-cart, wishlist + buy now buttons to redirect to sign in
+(function() {
+  var interval = setInterval(function() {
+    var wishlistBtn  = document.getElementById('addToWishlistBtn');
+    var buyNowBtn    = document.getElementById('buyNowBtn');
+    var addToCartBtn = document.getElementById('addToCartBtn');
+    if (wishlistBtn && buyNowBtn && addToCartBtn) {
+      clearInterval(interval);
+
+      // Replace wishlist button node to strip existing listeners
+      var newWishlist = wishlistBtn.cloneNode(true);
+      wishlistBtn.parentNode.replaceChild(newWishlist, wishlistBtn);
+      newWishlist.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.href = 'signin.html';
+      }, true);
+
+      // Replace buy-now button node to strip existing listeners
+      var newBuyNow = buyNowBtn.cloneNode(true);
+      buyNowBtn.parentNode.replaceChild(newBuyNow, buyNowBtn);
+      newBuyNow.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.href = 'signin.html';
+      }, true);
+
+      // Replace add-to-cart button node to strip existing listeners
+      var newAddToCart = addToCartBtn.cloneNode(true);
+      addToCartBtn.parentNode.replaceChild(newAddToCart, addToCartBtn);
+      newAddToCart.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.href = 'signin.html';
+      }, true);
+    }
+  }, 100);
+})();
+</script>
+<script>
+// REWRITE LINKS TO GUEST VERSIONS
+(function() {
+  function rewriteLinks() {
+    // Related product links
+    document.querySelectorAll('a[href*="product.html"]').forEach(function(a) {
+      if (a.href.indexOf('guest-product.html') === -1) {
+        a.href = a.href.replace('product.html', 'guest-product.html');
+      }
+    });
+    // Cart links
+    document.querySelectorAll('a[href*="cart.html"]').forEach(function(a) {
+      if (a.href.indexOf('guest-cart.html') === -1) {
+        a.href = a.href.replace('cart.html', 'guest-cart.html');
+      }
+    });
+    // Back link
+    document.querySelectorAll('a[href*="index.html"]').forEach(function(a) {
+      a.href = a.href.replace('index.html', 'guest.html');
+    });
+  }
+  var related = document.getElementById('relatedSection');
+  if (related) {
+    var obs = new MutationObserver(rewriteLinks);
+    obs.observe(related, { childList: true, subtree: true });
+  }
+  setTimeout(rewriteLinks, 300);
+})();
+</script>
+</body>
+</html>

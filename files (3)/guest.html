@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom – Premium Sneaker Store</title>
+  <meta name="description" content="Discover the finest collection of premium sneakers. Shop the latest styles with fast delivery and free returns." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <span>🚚 Free shipping on orders over ₹750 | Use code: <strong>BLOOM20</strong></span>
+    <div class="topbar-right">
+      <a href="#">Track Order</a>
+      <a href="#">Help</a>
+      <a href="#"><i class="fas fa-globe"></i> EN</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="nav-logo">Bloom<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="guest-search.html" class="nav-icon" title="Search"><i class="fas fa-search"></i></a>
+      <a href="signin.html?redirect=wishlist.html" class="nav-icon" title="Wishlist"><i class="far fa-heart"></i></a>
+      <a href="guest-cart.html" class="nav-icon" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        
+      </a>
+      <a href="signin.html" class="btn btn-primary" style="padding:10px 22px;font-size:13px;">Sign In</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  <a href="#home" class="mobile-link">Home</a>
+  <a href="#categories" class="mobile-link">Categories</a>
+  <a href="#products" class="mobile-link">Shop</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="signin.html" class="btn btn-primary" style="width:fit-content;">Sign In</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content fade-up">
+      <div class="hero-tag">✨ New Collection 2025</div>
+      <h1 class="hero-title">Step Into Your <span class="highlight">Perfect Style</span></h1>
+      <p class="hero-desc">Discover handcrafted premium sneakers that blend cutting-edge design with unmatched comfort. Every step tells a story.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Shop Now</a>
+        <a href="#about" class="btn btn-outline">Explore More</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">12K<span>+</span></div>
+          <div class="hero-stat-label">Happy Customers</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">350<span>+</span></div>
+          <div class="hero-stat-label">Styles Available</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">4.9<span>★</span></div>
+          <div class="hero-stat-label">Average Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-wrap">
+        <img src="images/hero.png" alt="Premium Sneaker" />
+        <div class="hero-badge sale">
+          <span class="badge-icon">🔥</span>
+          <div>
+            <div class="badge-value">30% OFF</div>
+            <div class="badge-label">Limited Offer</div>
+          </div>
+        </div>
+        <div class="hero-badge rating">
+          <span class="badge-icon">⭐</span>
+          <div>
+            <div class="badge-value">4.9 / 5.0</div>
+            <div class="badge-label">Customer Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="features-bar">
+  <div class="container">
+    <div class="feature-item fade-up">
+      <i class="fas fa-shipping-fast"></i>
+      <div><h4>Free Shipping</h4><p>On all orders over ₹75</p></div>
+    </div>
+    <div class="feature-item fade-up">
+      <i class="fas fa-undo-alt"></i>
+      <div><h4>Easy Returns</h4><p>30-day hassle-free policy</p></div>
+    </div>
+    <div class="feature-item fade-up">
+      <i class="fas fa-lock"></i>
+      <div><h4>Secure Payment</h4><p>100% protected transactions</p></div>
+    </div>
+    <div class="feature-item fade-up">
+      <i class="fas fa-headset"></i>
+      <div><h4>24/7 Support</h4><p>Always here to help you</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section categories" id="categories">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="section-tag">Browse</span>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-sub">From street-ready kicks to performance trainers — find your perfect match.</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card fade-up"><div class="category-icon">👟</div><h3>Running</h3><p>142 Products</p></div>
+      <div class="category-card fade-up"><div class="category-icon">🏀</div><h3>Basketball</h3><p>89 Products</p></div>
+      <div class="category-card fade-up"><div class="category-icon">🛹</div><h3>Skate</h3><p>64 Products</p></div>
+      <div class="category-card fade-up"><div class="category-icon">👗</div><h3>Lifestyle</h3><p>210 Products</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products" style="background:#fff;">
+  <div class="container">
+    <div class="products-header fade-up">
+      <div>
+        <span class="section-tag">Collection</span>
+        <h2 class="section-title">Featured Products</h2>
+      </div>
+      <a href="guest-all-products.html" class="btn btn-outline">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-tabs fade-up">
+      <button class="tab-btn active" data-tab="all">All</button>
+      <button class="tab-btn" data-tab="new">New Arrivals</button>
+      <button class="tab-btn" data-tab="sale">On Sale</button>
+      <button class="tab-btn" data-tab="top">Best Sellers</button>
+    </div>
+    <!-- Product cards rendered dynamically by script.js -->
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-image-wrap fade-up">
+      <img src="images/about.png" alt="About Bloom" loading="lazy" />
+      <div class="about-exp-badge">
+        <span class="num">10+</span>
+        <span class="lbl">Years of Excellence</span>
+      </div>
+    </div>
+    <div class="fade-up">
+      <span class="section-tag">Our Story</span>
+      <h2 class="section-title">Born From Passion For Perfect Footwear</h2>
+      <p class="section-sub">We started Bloom in 2015 with a single mission — to make premium sneakers accessible to everyone. Today, we curate the finest footwear from around the world, delivering style and comfort to thousands of happy customers.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-star"></i></div>
+          <div><h4>Premium Quality</h4><p>Only the finest materials sourced globally</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-leaf"></i></div>
+          <div><h4>Eco Friendly</h4><p>Sustainable packaging and production</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-users"></i></div>
+          <div><h4>Community Driven</h4><p>Built by sneakerheads, for sneakerheads</p></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-award"></i></div>
+          <div><h4>Award Winning</h4><p>Best sneaker store 3 years running</p></div>
+        </div>
+      </div>
+      <a href="#" class="btn btn-primary">Discover Our Story <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<!-- BRANDS -->
+<div class="brands">
+  <div class="container">
+    <p class="brands-label">Trusted &amp; Featured In</p>
+    <div class="brands-row">
+      <span class="brand-logo">Vogue</span>
+      <span class="brand-logo">Forbes</span>
+      <span class="brand-logo">GQ</span>
+      <span class="brand-logo">TechCrunch</span>
+      <span class="brand-logo">Hypebeast</span>
+      <span class="brand-logo">Sneakerhead</span>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="container">
+    <span class="section-tag" style="color:rgba(255,255,255,0.7);">Stay Connected</span>
+    <h2 class="section-title">Get Exclusive Deals &amp; New Arrivals</h2>
+    <p>Subscribe to our newsletter and be the first to know about sales, new drops, and style tips.</p>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" class="newsletter-input" id="emailInput" placeholder="Enter your email address..." required />
+      <button type="submit" class="btn btn-white"><i class="fas fa-paper-plane"></i> Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Bloom<span>.</span></a>
+        <p>Your one-stop destination for premium sneakers. Style, comfort, and quality — delivered to your door.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Live Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@bloomstore.com"><i class="fas fa-envelope" style="width:16px;"></i> hello@bloomstore.com</a></li>
+          <li><a href="tel:+18001234567"><i class="fas fa-phone" style="width:16px;"></i> +1 800 123 4567</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt" style="width:16px;"></i> 42 Fashion Ave, NY 10001</a></li>
+          <li style="margin-top:16px;font-size:13px;color:#666;">Mon–Fri: 9am – 6pm EST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span class="copyright-year"></span> <a href="#">Bloom Store</a>. All rights reserved. Crafted with ❤️</p>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fab fa-cc-apple-pay"></i>
+        <i class="fab fa-cc-stripe"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// REWRITE PRODUCT LINKS TO GUEST VERSIONS
+(function() {
+  function rewriteLinks() {
+    document.querySelectorAll('a[href*="product.html"]').forEach(function(a) {
+      if (a.href.indexOf('guest-product.html') === -1) {
+        a.href = a.href.replace('product.html', 'guest-product.html');
+      }
+    });
+  }
+  var grid = document.getElementById('productsGrid');
+  if (grid) {
+    var obs = new MutationObserver(rewriteLinks);
+    obs.observe(grid, { childList: true, subtree: true });
+    setTimeout(rewriteLinks, 300);
+  }
+})();
+</script>
+
+</body>
+</html>

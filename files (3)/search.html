@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search – Bloom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ── SEARCH HERO ── */
+    .search-hero {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 60%, #bae6fd 100%);
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px,4vw,42px);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+    .search-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-light);
+    }
+    .search-breadcrumb a { color: var(--primary); }
+
+    /* ── SEARCH SECTION ── */
+    .search-section { padding: 60px 0 96px; background: var(--gray); }
+
+    /* ── BIG SEARCH BAR ── */
+    .search-bar-wrap {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+    .search-bar-wrap input {
+      width: 100%;
+      padding: 20px 64px 20px 28px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      background: #fff;
+      color: var(--secondary);
+      outline: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(14,165,233,0.08);
+    }
+    .search-bar-wrap input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 6px 28px rgba(14,165,233,0.18);
+    }
+    .search-bar-wrap button {
+      position: absolute; right: 8px; top: 50%;
+      transform: translateY(-50%);
+      width: 46px; height: 46px;
+      background: var(--primary);
+      color: #fff;
+      border: none; border-radius: 50%;
+      font-size: 17px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .search-bar-wrap button:hover { background: var(--primary-dark); transform: translateY(-50%) scale(1.05); }
+
+    /* ── FILTER CHIPS ── */
+    .filter-chips {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+    .filter-chip {
+      padding: 8px 22px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 13px; font-weight: 500; color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-chip:hover, .filter-chip.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    /* ── RESULTS COUNT ── */
+    .results-meta {
+      font-size: 14px; color: var(--text-light);
+      margin-bottom: 28px;
+    }
+    .results-meta strong { color: var(--secondary); }
+
+    /* ── PRODUCT GRID ── */
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .empty-state i {
+      font-size: 64px;
+      color: var(--border);
+      margin-bottom: 24px;
+    }
+    .empty-state h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+    .empty-state p { color: var(--text-light); font-size: 15px; }
+
+    /* ── SUGGESTION TAGS ── */
+    .suggestions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .suggestion-tag {
+      padding: 6px 16px;
+      background: var(--light);
+      border-radius: 50px;
+      font-size: 13px; color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--accent);
+    }
+    .suggestion-tag:hover { background: var(--primary); color: #fff; }
+
+    /* ── PRODUCT CARD ── (same as main site) */
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-img-wrap { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--gray); }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-badge { position: absolute; top: 12px; left: 12px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 50px; }
+    .sale-badge { background: #e8607a; }
+    .product-info { padding: 16px; }
+    .product-category { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: var(--secondary); margin-bottom: 8px; }
+    .product-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .stars { color: #f59e0b; font-size: 13px; }
+    .rating-count { font-size: 12px; color: var(--text-light); }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .product-price-old { font-size: 13px; color: var(--text-light); text-decoration: line-through; margin-left: 6px; }
+    .add-to-cart {
+      width: 36px; height: 36px;
+      background: var(--primary);
+      color: #fff; border: none; border-radius: 50%;
+      font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .add-to-cart:hover { background: var(--primary-dark); transform: scale(1.1); }
+
+    @media (max-width: 600px) {
+      .search-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .filter-chips { gap: 7px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <span>🚚 Free shipping on orders over ₹750 | Use code: <strong>BLOOM20</strong></span>
+    <div class="topbar-right">
+      <a href="#">Track Order</a>
+      <a href="#">Help</a>
+      <a href="#"><i class="fas fa-globe"></i> EN</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#categories">Categories</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="search.html" class="nav-icon" title="Search" style="color:var(--primary);"><i class="fas fa-search"></i></a>
+      <a href="wishlist.html" class="nav-icon" title="Wishlist"><i class="far fa-heart"></i></a>
+      <a href="cart.html" class="nav-icon" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        
+      </a>
+      <div id="navUserArea"></div>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  <a href="index.html#home" class="mobile-link">Home</a>
+  <a href="index.html#categories" class="mobile-link">Categories</a>
+  <a href="index.html#products" class="mobile-link">Shop</a>
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+  <div id="mobileUserArea"></div>
+</div>
+
+<!-- SEARCH HERO -->
+<div class="search-hero">
+  <div class="container">
+    <h1>Search Products</h1>
+    <div class="search-breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Search</span>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+  <div class="container">
+
+    <!-- BIG SEARCH BAR -->
+    <div class="search-bar-wrap">
+      <input type="text" id="searchInput" placeholder="Search for sneakers, brands, styles…" autocomplete="off" autofocus />
+      <button id="searchBtn"><i class="fas fa-search"></i></button>
+    </div>
+
+    <!-- FILTER CHIPS -->
+    <div class="filter-chips" id="filterChips">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="Running">Running</button>
+      <button class="filter-chip" data-filter="Lifestyle">Lifestyle</button>
+      <button class="filter-chip" data-filter="Basketball">Basketball</button>
+      <button class="filter-chip" data-filter="sale">On Sale</button>
+      <button class="filter-chip" data-filter="new">New Arrivals</button>
+    </div>
+
+    <!-- RESULTS META -->
+    <div class="results-meta" id="resultsMeta"></div>
+
+    <!-- RESULTS GRID -->
+    <div class="search-grid" id="searchGrid"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <i class="fas fa-search"></i>
+      <h3>No results found</h3>
+      <p>Try different keywords or browse our popular searches below</p>
+      <div class="suggestions">
+        <span class="suggestion-tag" onclick="doSearch('running')">Running</span>
+        <span class="suggestion-tag" onclick="doSearch('pro')">Pro</span>
+        <span class="suggestion-tag" onclick="doSearch('elite')">Elite</span>
+        <span class="suggestion-tag" onclick="doSearch('urban')">Urban</span>
+        <span class="suggestion-tag" onclick="doSearch('court')">Court</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+        <p>Your one-stop destination for premium sneakers. Style, comfort, and quality — delivered to your door.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#products">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Customer Care</h4><ul class="footer-links">
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns &amp; Refunds</a></li>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact Us</h4><ul class="footer-links">
+        <li><a href="mailto:hello@bloomstore.com"><i class="fas fa-envelope" style="width:16px;"></i> hello@bloomstore.com</a></li>
+        <li><a href="tel:+18001234567"><i class="fas fa-phone" style="width:16px;"></i> +1 800 123 4567</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span class="copyright-year"></span> <a href="index.html">Bloom Store</a>. All rights reserved.</p>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i><i class="fab fa-cc-apple-pay"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="bloom-api.js"></script>
+<script src="script.js"></script>
+<script>
+  // ── SEARCH PAGE LOGIC ──
+  const searchInput  = document.getElementById('searchInput');
+  const searchGrid   = document.getElementById('searchGrid');
+  const emptyState   = document.getElementById('emptyState');
+  const resultsMeta  = document.getElementById('resultsMeta');
+  let   activeFilter = 'all';
+
+  // Pre-fill from URL query e.g. search.html?q=running
+  const urlQ = new URLSearchParams(location.search).get('q') || '';
+  if (urlQ) searchInput.value = urlQ;
+
+  function renderCards(list) {
+    if (!list.length) {
+      searchGrid.innerHTML = '';
+      emptyState.style.display = 'block';
+      resultsMeta.innerHTML = '';
+      return;
+    }
+    emptyState.style.display = 'none';
+    resultsMeta.innerHTML = `Showing <strong>${list.length}</strong> result${list.length !== 1 ? 's' : ''}`;
+    searchGrid.innerHTML = list.map(p => {
+      const tagLabel = p.tag === 'new' ? 'New' : p.tag === 'sale' ? 'Sale' : 'Top';
+      const tagClass = p.tag === 'sale' ? 'sale-badge' : '';
+      const tagBg    = p.tag === 'top' ? 'style="background:#0f172a;"' : '';
+      const oldPrice = p.oldPrice ? `<span class="product-price-old">₹${p.oldPrice}</span>` : '';
+      const fullStars= Math.round(p.rating);
+      const stars    = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+      return `
+        <div class="product-card" onclick="location.href='product.html?id=${p.id}'">
+          <div class="product-img-wrap">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <span class="product-badge ${tagClass}" ${tagBg}>${tagLabel}</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">${p.category}</p>
+            <h3 class="product-name">${p.name}</h3>
+            <div class="product-rating">
+              <span class="stars">${stars}</span>
+              <span class="rating-count">(${p.reviews})</span>
+            </div>
+            <div class="product-footer">
+              <div><span class="product-price">₹${p.price}</span>${oldPrice}</div>
+              <button class="add-to-cart" onclick="event.stopPropagation();addSearchCart(${p.id},'${p.name}')" title="Add to cart">
+                <i class="fa fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function getFiltered() {
+    const q = searchInput.value.trim().toLowerCase();
+    return products.filter(p => {
+      const matchFilter = activeFilter === 'all'
+        ? true
+        : activeFilter === p.category || activeFilter === p.tag;
+      const matchQuery  = !q
+        || p.name.toLowerCase().includes(q)
+        || p.category.toLowerCase().includes(q)
+        || p.description.toLowerCase().includes(q);
+      return matchFilter && matchQuery;
+    });
+  }
+
+  function doSearch(val) {
+    if (val) searchInput.value = val;
+    renderCards(getFiltered());
+  }
+
+  // Filter chips
+  document.getElementById('filterChips').addEventListener('click', e => {
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeFilter = chip.dataset.filter;
+    renderCards(getFiltered());
+  });
+
+  searchInput.addEventListener('input', () => renderCards(getFiltered()));
+  document.getElementById('searchBtn').addEventListener('click', () => renderCards(getFiltered()));
+  searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') renderCards(getFiltered()); });
+
+  function addSearchCart(id, name) {
+    let bloomCart = [];
+    try { bloomCart = JSON.parse(localStorage.getItem('bloomCart')) || []; } catch {}
+    const ex = bloomCart.find(i => i.id === id);
+    if (ex) ex.qty++; else bloomCart.push({ id, qty: 1 });
+    localStorage.setItem('bloomCart', JSON.stringify(bloomCart));
+    const cnt = bloomCart.reduce((s, i) => s + (i.qty || 1), 0);
+    localStorage.setItem('bloomCartCount', cnt);
+    document.querySelector('.nav-badge').textContent = cnt;
+    showToast(`${name} added to cart!`);
+  }
+
+  // Initial render
+  renderCards(getFiltered());
+</script>
+
+<script>
+// AUTH-AWARE NAV
+(function() {
+  var bloomUser = null;
+  try { bloomUser = JSON.parse(localStorage.getItem("bloomUser")); } catch(e) {}
+  var navArea = document.getElementById("navUserArea");
+  var mobileArea = document.getElementById("mobileUserArea");
+  if (bloomUser && bloomUser.email) {
+    var name = bloomUser.name || bloomUser.email.split("@")[0];
+    var initial = name.charAt(0).toUpperCase();
+    if (navArea) navArea.innerHTML = "<a href='profile.html' style='display:flex;align-items:center;gap:9px;text-decoration:none;padding:6px 14px;border-radius:50px;border:2px solid var(--primary);background:var(--light);'><div style='width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;'>" + initial + "</div><span style='font-size:13px;font-weight:600;color:var(--secondary);'>" + name + "</span></a>";
+    if (mobileArea) mobileArea.innerHTML = "<a href='profile.html' class='btn btn-primary' style='width:fit-content;'>My Profile</a>";
+  } else {
+    if (navArea) navArea.innerHTML = "<a href='signin.html' class='btn btn-primary' style='padding:10px 22px;font-size:13px;'>Sign In</a>";
+    if (mobileArea) mobileArea.innerHTML = "<a href='signin.html' class='btn btn-primary' style='width:fit-content;'>Sign In</a>";
+  }
+})();
+</script>
+<script>
+// SYNC CART BADGE — derived from bloomCart array (single source of truth)
+(function() {
+  var cnt = 0;
+  try { cnt = (JSON.parse(localStorage.getItem('bloomCart')) || []).reduce(function(s,i){ return s + (i.qty||1); }, 0); } catch(e) {}
+  var badge = document.querySelector('.nav-badge');
+  if (badge) badge.textContent = cnt;
+})();
+</script>
+</body>
+</html>

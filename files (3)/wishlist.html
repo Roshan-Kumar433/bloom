@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist – Bloom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .wishlist-hero {
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4ed 60%, #ffd6e7 100%);
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wishlist-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px,4vw,42px);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+    .wishlist-breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-light);
+    }
+    .wishlist-breadcrumb a { color: #e8607a; }
+
+    .wishlist-section { padding: 60px 0 96px; background: var(--gray); }
+
+    /* ── HEADER ROW ── */
+    .wishlist-header-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .wishlist-header-row h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; color: var(--secondary);
+    }
+    .wishlist-header-row span { font-size: 14px; color: var(--text-light); }
+    .clear-wishlist-btn {
+      font-size: 13px; color: #e8607a; background: none; border: none;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+      font-family: 'Poppins', sans-serif; font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .clear-wishlist-btn:hover { opacity: 0.7; }
+
+    /* ── WISHLIST GRID ── */
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    /* ── WISHLIST CARD ── */
+    .wishlist-card {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+    .wishlist-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .product-img-wrap { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--gray); }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .wishlist-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-badge { position: absolute; top: 12px; left: 12px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 50px; }
+    .sale-badge { background: #e8607a; }
+
+    /* Remove button */
+    .remove-wishlist {
+      position: absolute; top: 12px; right: 12px;
+      width: 32px; height: 32px;
+      background: #fff;
+      border: none; border-radius: 50%;
+      color: #e8607a; font-size: 14px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      transition: var(--transition);
+    }
+    .remove-wishlist:hover { background: #e8607a; color: #fff; transform: scale(1.1); }
+
+    .product-info { padding: 16px; }
+    .product-category { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: var(--secondary); margin-bottom: 8px; }
+    .product-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+    .stars { color: #f59e0b; font-size: 13px; }
+    .rating-count { font-size: 12px; color: var(--text-light); }
+    .product-price { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .product-price-old { font-size: 13px; color: var(--text-light); text-decoration: line-through; margin-left: 6px; }
+
+    .card-actions {
+      display: flex; gap: 8px;
+      padding: 0 16px 16px;
+    }
+    .btn-add-cart {
+      flex: 1;
+      padding: 10px 0;
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 50px;
+      font-size: 13px; font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: var(--transition);
+    }
+    .btn-add-cart:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-view {
+      padding: 10px 14px;
+      background: transparent; color: var(--primary);
+      border: 1.5px solid var(--primary); border-radius: 50px;
+      font-size: 13px; font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-view:hover { background: var(--primary); color: #fff; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center; padding: 80px 20px;
+      background: #fff; border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .empty-heart { font-size: 72px; margin-bottom: 20px; }
+    .empty-state h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; color: var(--secondary); margin-bottom: 10px;
+    }
+    .empty-state p { color: var(--text-light); font-size: 15px; margin-bottom: 28px; }
+
+    /* ── ADD ALL TO CART ── */
+    .add-all-wrap {
+      margin-top: 40px;
+      display: flex; justify-content: center;
+    }
+    .btn-add-all {
+      padding: 14px 48px;
+      background: #e8607a; color: #fff;
+      border: none; border-radius: 50px;
+      font-size: 15px; font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      transition: var(--transition);
+      box-shadow: 0 6px 24px rgba(232,96,122,0.3);
+    }
+    .btn-add-all:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232,96,122,0.4); }
+
+    @media (max-width: 600px) {
+      .wishlist-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <span>🚚 Free shipping on orders over ₹750 | Use code: <strong>BLOOM20</strong></span>
+    <div class="topbar-right">
+      <a href="#">Track Order</a>
+      <a href="#">Help</a>
+      <a href="#"><i class="fas fa-globe"></i> EN</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#categories">Categories</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="search.html" class="nav-icon" title="Search"><i class="fas fa-search"></i></a>
+      <a href="wishlist.html" class="nav-icon" title="Wishlist" style="color:#e8607a;"><i class="fas fa-heart"></i></a>
+      <a href="cart.html" class="nav-icon" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        
+      </a>
+      <div id="navUserArea"></div>
+    </div>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  <a href="index.html#home" class="mobile-link">Home</a>
+  <a href="index.html#categories" class="mobile-link">Categories</a>
+  <a href="index.html#products" class="mobile-link">Shop</a>
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+  <div id="mobileUserArea"></div>
+</div>
+
+<!-- WISHLIST HERO -->
+<div class="wishlist-hero">
+  <div class="container">
+    <h1>My Wishlist ❤️</h1>
+    <div class="wishlist-breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right"></i>
+      <span>Wishlist</span>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST SECTION -->
+<section class="wishlist-section">
+  <div class="container">
+
+    <div class="wishlist-header-row" id="wishlistHeaderRow" style="display:none;">
+      <div>
+        <h2>Saved Items</h2>
+        <span id="wishlistCount">0 items</span>
+      </div>
+      <button class="clear-wishlist-btn" id="clearWishlistBtn">
+        <i class="fas fa-trash-alt"></i> Clear Wishlist
+      </button>
+    </div>
+
+    <!-- WISHLIST GRID -->
+    <div class="wishlist-grid" id="wishlistGrid"></div>
+
+    <!-- ADD ALL TO CART -->
+    <div class="add-all-wrap" id="addAllWrap" style="display:none;">
+      <button class="btn-add-all" id="addAllBtn">
+        <i class="fas fa-shopping-bag"></i> Add All to Cart
+      </button>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyWishlist" style="display:none;">
+      <div class="empty-heart">🤍</div>
+      <h3>Your wishlist is empty</h3>
+      <p>Save items you love by clicking the heart icon on any product</p>
+      <a href="index.html#products" class="btn btn-primary">
+        <i class="fas fa-shopping-bag"></i> Browse Products
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+        <p>Your one-stop destination for premium sneakers.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#products">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Customer Care</h4><ul class="footer-links">
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns &amp; Refunds</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul class="footer-links">
+        <li><a href="mailto:hello@bloomstore.com"><i class="fas fa-envelope" style="width:16px;"></i> hello@bloomstore.com</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span class="copyright-year"></span> <a href="index.html">Bloom Store</a>. All rights reserved.</p>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-paypal"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="bloom-api.js"></script>
+<script src="script.js"></script>
+<script>
+(async function() {
+  // ── AUTH GUARD ──
+  if (!BloomAPI.isLoggedIn()) {
+    window.location.href = 'signin.html?redirect=wishlist.html';
+    return;
+  }
+
+  let wishlistItems = [];
+
+  // ── LOAD WISHLIST FROM SERVER ──
+  async function loadWishlist() {
+    try {
+      const data = await BloomAPI.getWishlist();
+      wishlistItems = data.items || [];
+      renderWishlist();
+    } catch(e) {
+      showToast('Failed to load wishlist.');
+    }
+  }
+
+  // ── RENDER WISHLIST ──
+  function renderWishlist() {
+    const grid    = document.getElementById('wishlistGrid');
+    const empty   = document.getElementById('emptyWishlist');
+    const hRow    = document.getElementById('wishlistHeaderRow');
+    const addAll  = document.getElementById('addAllWrap');
+    const countEl = document.getElementById('wishlistCount');
+
+    if (!wishlistItems.length) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      hRow.style.display = 'none';
+      addAll.style.display = 'none';
+      return;
+    }
+
+    empty.style.display = 'none';
+    hRow.style.display = 'flex';
+    addAll.style.display = 'flex';
+    countEl.textContent = `${wishlistItems.length} item${wishlistItems.length !== 1 ? 's' : ''}`;
+
+    grid.innerHTML = wishlistItems.map(item => {
+      const p = item;
+      const tagLabel = p.tag === 'new' ? 'New' : p.tag === 'sale' ? 'Sale' : 'Top';
+      const tagClass = p.tag === 'sale' ? 'sale-badge' : '';
+      const tagBg    = p.tag === 'top' ? 'style="background:#0f172a;"' : '';
+      const oldPrice = p.old_price ? `<span class="product-price-old">₹${p.old_price}</span>` : '';
+      const fullStars = Math.round(p.rating);
+      const stars = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+      return `
+        <div class="wishlist-card" data-id="${p.id}">
+          <div class="product-img-wrap">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <span class="product-badge ${tagClass}" ${tagBg}>${tagLabel}</span>
+            <button class="remove-wishlist" onclick="removeItem(${p.id})" title="Remove">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="product-info">
+            <p class="product-category">${p.category || ''}</p>
+            <h3 class="product-name">${p.name}</h3>
+            <div class="product-rating">
+              <span class="stars">${stars}</span>
+              <span class="rating-count">(${p.reviews || 0})</span>
+            </div>
+            <div><span class="product-price">₹${p.price}</span>${oldPrice}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-add-cart" onclick="addItemToCart(${p.product_id},'${p.name}')">
+              <i class="fas fa-shopping-bag"></i> Add to Cart
+            </button>
+            <button class="btn-view" onclick="location.href='product.html?id=${p.product_id}'">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ── REMOVE FROM WISHLIST ──
+  window.removeItem = async function(wishlistId) {
+    const item = wishlistItems.find(i => i.id === wishlistId);
+    try {
+      await BloomAPI.removeFromWishlist(wishlistId);
+      wishlistItems = wishlistItems.filter(i => i.id !== wishlistId);
+      renderWishlist();
+      showToast('Item removed from wishlist');
+    } catch(e) { showToast('Failed to remove item.'); }
+  };
+
+  // ── ADD TO CART FROM WISHLIST ──
+  window.addItemToCart = async function(productId, name) {
+    try {
+      await BloomAPI.addToCart(productId, 1);
+      showToast(`${name} added to cart!`);
+      // Update badge
+      const cartData = await BloomAPI.getCart();
+      document.querySelectorAll('.nav-badge').forEach(b => b.textContent = cartData.count || 0);
+    } catch(e) { showToast('Failed to add to cart.'); }
+  };
+
+  // ── CLEAR WISHLIST ──
+  document.getElementById('clearWishlistBtn').addEventListener('click', async () => {
+    if (!confirm('Clear your entire wishlist?')) return;
+    try {
+      for (const item of wishlistItems) {
+        await BloomAPI.removeFromWishlist(item.id);
+      }
+      wishlistItems = [];
+      renderWishlist();
+    } catch(e) { showToast('Failed to clear wishlist.'); }
+  });
+
+  // ── ADD ALL TO CART ──
+  document.getElementById('addAllBtn').addEventListener('click', async () => {
+    try {
+      for (const item of wishlistItems) {
+        await BloomAPI.addToCart(item.product_id, 1);
+      }
+      showToast(`${wishlistItems.length} items added to cart! 🛍️`);
+      const cartData = await BloomAPI.getCart();
+      document.querySelectorAll('.nav-badge').forEach(b => b.textContent = cartData.count || 0);
+    } catch(e) { showToast('Failed to add all to cart.'); }
+  });
+
+  loadWishlist();
+})();
+</script>
+
+<script>
+// AUTH-AWARE NAV
+(function() {
+  var bloomUser = null;
+  try { bloomUser = JSON.parse(localStorage.getItem("bloomUser")); } catch(e) {}
+  var navArea = document.getElementById("navUserArea");
+  var mobileArea = document.getElementById("mobileUserArea");
+  if (bloomUser && bloomUser.email) {
+    var name = bloomUser.name || bloomUser.email.split("@")[0];
+    var initial = name.charAt(0).toUpperCase();
+    if (navArea) navArea.innerHTML = "<a href='profile.html' style='display:flex;align-items:center;gap:9px;text-decoration:none;padding:6px 14px;border-radius:50px;border:2px solid var(--primary);background:var(--light);'><div style='width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;'>" + initial + "</div><span style='font-size:13px;font-weight:600;color:var(--secondary);'>" + name + "</span></a>";
+    if (mobileArea) mobileArea.innerHTML = "<a href='profile.html' class='btn btn-primary' style='width:fit-content;'>My Profile</a>";
+  } else {
+    if (navArea) navArea.innerHTML = "<a href='signin.html' class='btn btn-primary' style='padding:10px 22px;font-size:13px;'>Sign In</a>";
+    if (mobileArea) mobileArea.innerHTML = "<a href='signin.html' class='btn btn-primary' style='width:fit-content;'>Sign In</a>";
+  }
+})();
+</script>
+
+</body>
+</html>

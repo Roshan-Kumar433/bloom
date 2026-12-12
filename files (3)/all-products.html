@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Products – Bloom</title>
+  <meta name="description" content="Browse our full collection of premium sneakers and formal shoes at Bloom." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ── ALL PRODUCTS PAGE STYLES ── */
+    .all-products-hero {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 60%, #bae6fd 100%);
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .all-products-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .all-products-hero p {
+      font-size: 15px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a { color: var(--primary); }
+    .breadcrumb span { color: var(--text-light); }
+
+    /* ── LAYOUT ── */
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      padding: 48px 0 80px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      padding: 24px;
+      position: sticky;
+      top: 88px;
+    }
+    .sidebar-section { margin-bottom: 28px; }
+    .sidebar-section:last-child { margin-bottom: 0; }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--secondary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title i { font-size: 11px; color: var(--text-light); cursor: pointer; }
+    .filter-chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1.5px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text);
+      transition: var(--transition);
+      background: #fff;
+    }
+    .filter-chip:hover, .filter-chip.active {
+      border-color: var(--primary);
+      background: var(--light);
+      color: var(--primary);
+    }
+    .price-range-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .price-range-wrap input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(to right, var(--primary) 0%, var(--primary) 60%, var(--border) 60%);
+      outline: none;
+    }
+    .price-range-wrap input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(14,165,233,0.35);
+    }
+    .price-labels { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--secondary); }
+    .rating-filter-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+    .rating-filter-item:hover { color: var(--primary); }
+    .rating-filter-item .stars { font-size: 13px; color: #ffc107; }
+    .sidebar-clear-btn {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .sidebar-clear-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ── PRODUCTS MAIN ── */
+    .products-main {}
+    .products-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .toolbar-left { font-size: 14px; color: var(--text-light); font-weight: 500; }
+    .toolbar-left strong { color: var(--secondary); }
+    .toolbar-right { display: flex; align-items: center; gap: 12px; }
+    .sort-select {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+    .sort-select:focus { border-color: var(--primary); }
+    .view-toggle { display: flex; gap: 4px; }
+    .view-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: var(--transition);
+    }
+    .view-btn.active, .view-btn:hover {
+      border-color: var(--primary);
+      background: var(--light);
+      color: var(--primary);
+    }
+
+    /* ── VERTICAL LIST CARDS (Amazon/Flipkart style) ── */
+    #allProductsList {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .product-list-card {
+      display: grid;
+      grid-template-columns: 220px 1fr auto;
+      gap: 0;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      overflow: hidden;
+      transition: var(--transition);
+      border: 1.5px solid transparent;
+    }
+    .product-list-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 32px rgba(14,165,233,0.12);
+      transform: translateY(-2px);
+    }
+    .plc-image-col {
+      position: relative;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      min-height: 200px;
+    }
+    .plc-image-col img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+    .product-list-card:hover .plc-image-col img { transform: scale(1.07); }
+    .plc-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+    .plc-badge.sale { background: #ff6b35; }
+    .plc-badge.top { background: #0f172a; }
+    .plc-info-col {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .plc-category {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--primary);
+    }
+    .plc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1.25;
+      margin: 2px 0 4px;
+    }
+    .plc-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .plc-rating .stars { color: #ffc107; font-size: 14px; }
+    .plc-rating-val { font-weight: 600; color: var(--secondary); }
+    .plc-rating-count { color: var(--text-light); }
+    .plc-desc {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+      max-width: 500px;
+      margin: 4px 0;
+    }
+    .plc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .plc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--light);
+      color: var(--primary);
+    }
+    .plc-action-col {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-left: 1px solid var(--border);
+      min-width: 180px;
+    }
+    .plc-price-block { text-align: right; }
+    .plc-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .plc-old-price {
+      font-size: 14px;
+      color: var(--text-light);
+      text-decoration: line-through;
+      margin-top: 2px;
+    }
+    .plc-discount {
+      display: inline-block;
+      background: #fff3cd;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    .plc-stock {
+      font-size: 12px;
+      font-weight: 600;
+      color: #16a34a;
+      margin-top: 6px;
+    }
+    .plc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .plc-add-cart {
+      width: 100%;
+      padding: 11px 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: var(--transition);
+    }
+    .plc-add-cart:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .plc-buy-now {
+      width: 100%;
+      padding: 11px 16px;
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .plc-buy-now:hover { background: var(--primary); color: #fff; }
+
+    /* ── GRID VIEW (toggle) ── */
+    #allProductsList.grid-view {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    #allProductsList.grid-view .product-list-card {
+      display: flex;
+      flex-direction: column;
+      grid-template-columns: none;
+    }
+    #allProductsList.grid-view .plc-image-col { min-height: 180px; }
+    #allProductsList.grid-view .plc-action-col {
+      border-left: none;
+      border-top: 1px solid var(--border);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-width: unset;
+      padding: 16px 20px;
+    }
+    #allProductsList.grid-view .plc-actions { flex-direction: row; width: auto; gap: 8px; }
+    #allProductsList.grid-view .plc-add-cart,
+    #allProductsList.grid-view .plc-buy-now { width: auto; padding: 9px 14px; font-size: 12px; }
+    #allProductsList.grid-view .plc-info-col { padding: 16px 20px; }
+    #allProductsList.grid-view .plc-name { font-size: 16px; }
+    #allProductsList.grid-view .plc-desc { display: none; }
+    #allProductsList.grid-view .plc-tags { display: none; }
+
+    /* ── NO RESULTS ── */
+    .no-results {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-light);
+    }
+    .no-results i { font-size: 48px; color: var(--border); margin-bottom: 16px; }
+    .no-results h3 { font-size: 20px; color: var(--secondary); margin-bottom: 8px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .shop-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .product-list-card { grid-template-columns: 160px 1fr; }
+      .plc-action-col { display: none; }
+    }
+    @media (max-width: 600px) {
+      .product-list-card { grid-template-columns: 1fr; }
+      .plc-image-col { min-height: 160px; }
+      #allProductsList.grid-view { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <span>🚚 Free shipping on orders over ₹750 | Use code: <strong>BLOOM20</strong></span>
+    <div class="topbar-right">
+      <a href="#">Track Order</a>
+      <a href="#">Help</a>
+      <a href="#"><i class="fas fa-globe"></i> EN</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#categories">Categories</a></li>
+      <li><a href="all-products.html" style="color:var(--primary);">Shop</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="search.html" class="nav-icon" title="Search"><i class="fas fa-search"></i></a>
+      <a href="wishlist.html" class="nav-icon" title="Wishlist"><i class="far fa-heart"></i></a>
+      <a href="cart.html" class="nav-icon" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        
+      </a>
+      <div id="navUserArea"></div>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  <a href="index.html#home" class="mobile-link">Home</a>
+  <a href="index.html#categories" class="mobile-link">Categories</a>
+  <a href="all-products.html" class="mobile-link">Shop</a>
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#contact" class="mobile-link">Contact</a>
+  <div id="mobileUserArea"></div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="all-products-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+      <span>All Products</span>
+    </div>
+    <h1>Our Full Collection</h1>
+    <p>Explore every sneaker and formal shoe in the Bloom lineup.</p>
+  </div>
+</div>
+
+<!-- SHOP LAYOUT -->
+<div class="container">
+  <div class="shop-layout">
+
+    <!-- SIDEBAR FILTERS -->
+    <aside class="sidebar fade-up">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Category <i class="fas fa-chevron-down"></i></div>
+        <div class="filter-chip-group" id="categoryFilters">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="Running">Running</button>
+          <button class="filter-chip" data-filter="Lifestyle">Lifestyle</button>
+          <button class="filter-chip" data-filter="Basketball">Basketball</button>
+          <button class="filter-chip" data-filter="Formal">Formal</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Price Range <i class="fas fa-chevron-down"></i></div>
+        <div class="price-range-wrap">
+          <input type="range" id="priceRange" min="0" max="200" value="200" step="5" />
+          <div class="price-labels">
+            <span>₹0</span>
+            <span id="priceLabel">Up to ₹200</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Tag <i class="fas fa-chevron-down"></i></div>
+        <div class="filter-chip-group" id="tagFilters">
+          <button class="filter-chip active" data-tag="all">All</button>
+          <button class="filter-chip" data-tag="new">New Arrivals</button>
+          <button class="filter-chip" data-tag="top">Best Sellers</button>
+          <button class="filter-chip" data-tag="sale">On Sale</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Min Rating <i class="fas fa-chevron-down"></i></div>
+        <div id="ratingFilters">
+          <div class="rating-filter-item active-rating" data-rating="0">
+            <span class="stars">★★★★★</span> & up
+          </div>
+          <div class="rating-filter-item" data-rating="4">
+            <span class="stars">★★★★☆</span> & up (4.0+)
+          </div>
+          <div class="rating-filter-item" data-rating="4.5">
+            <span class="stars">★★★★★</span> & up (4.5+)
+          </div>
+        </div>
+      </div>
+
+      <button class="sidebar-clear-btn" id="clearFilters">
+        <i class="fas fa-times"></i> Clear All Filters
+      </button>
+    </aside>
+
+    <!-- PRODUCTS MAIN -->
+    <div class="products-main">
+      <!-- TOOLBAR -->
+      <div class="products-toolbar">
+        <div class="toolbar-left">
+          Showing <strong id="resultCount">8</strong> products
+        </div>
+        <div class="toolbar-right">
+          <select class="sort-select" id="sortSelect">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="reviews">Most Reviewed</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="listViewBtn" title="List view"><i class="fas fa-list"></i></button>
+            <button class="view-btn" id="gridViewBtn" title="Grid view"><i class="fas fa-th"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT LIST -->
+      <div id="allProductsList"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Bloom<span>.</span></a>
+        <p>Your one-stop destination for premium sneakers. Style, comfort, and quality — delivered to your door.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-link" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#categories">Categories</a></li>
+          <li><a href="all-products.html">Shop</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="#">Track My Order</a></li>
+          <li><a href="#">Returns &amp; Refunds</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Live Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@bloomstore.com"><i class="fas fa-envelope" style="width:16px;"></i> hello@bloomstore.com</a></li>
+          <li><a href="tel:+18001234567"><i class="fas fa-phone" style="width:16px;"></i> +1 800 123 4567</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt" style="width:16px;"></i> 42 Fashion Ave, NY 10001</a></li>
+          <li style="margin-top:16px;font-size:13px;color:#666;">Mon–Fri: 9am – 6pm EST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span class="copyright-year"></span> <a href="index.html">Bloom Store</a>. All rights reserved. Crafted with ❤️</p>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fab fa-cc-apple-pay"></i>
+        <i class="fab fa-cc-stripe"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="bloom-api.js"></script>
+<script src="script.js"></script>
+<script>
+// ── ALL PRODUCTS PAGE LOGIC ──
+(function () {
+  let activeCategory = 'all';
+  let activeTag = 'all';
+  let maxPrice = 200;
+  let minRating = 0;
+  let sortBy = 'default';
+  let isGridView = false;
+
+  const list = document.getElementById('allProductsList');
+  const countEl = document.getElementById('resultCount');
+
+  function getTagLabel(tag) {
+    return tag === 'new' ? 'New' : tag === 'sale' ? 'Sale' : 'Top';
+  }
+  function getTagClass(tag) {
+    return tag === 'sale' ? 'sale' : tag === 'top' ? 'top' : '';
+  }
+  function getStars(rating) {
+    const full = Math.round(rating);
+    return '★'.repeat(full) + '☆'.repeat(5 - full);
+  }
+  function getDiscount(price, oldPrice) {
+    return Math.round((1 - price / oldPrice) * 100);
+  }
+  function getTagChips(p) {
+    const chips = [];
+    if (p.tag === 'new') chips.push('<span class="plc-tag"><i class="fas fa-star"></i> New Arrival</span>');
+    if (p.tag === 'sale') chips.push('<span class="plc-tag"><i class="fas fa-tag"></i> On Sale</span>');
+    if (p.tag === 'top') chips.push('<span class="plc-tag"><i class="fas fa-fire"></i> Best Seller</span>');
+    chips.push(`<span class="plc-tag"><i class="fas fa-box"></i> ${p.category}</span>`);
+    return chips.join('');
+  }
+
+  function renderCard(p) {
+    const tagClass = getTagClass(p.tag);
+    const tagLabel = getTagLabel(p.tag);
+    const stars = getStars(p.rating);
+    const discountHtml = p.oldPrice
+      ? `<div class="plc-old-price">₹${p.oldPrice}</div>
+         <div class="plc-discount">-${getDiscount(p.price, p.oldPrice)}% OFF</div>`
+      : '';
+    return `
+      <div class="product-list-card fade-up" data-id="${p.id}">
+        <div class="plc-image-col">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <span class="plc-badge ${tagClass}">${tagLabel}</span>
+        </div>
+        <a href="product.html?id=${p.id}" class="plc-info-col" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-decoration:none;color:inherit;">
+          <div>
+            <div class="plc-category">${p.category}</div>
+            <h2 class="plc-name">${p.name}</h2>
+            <div class="plc-rating">
+              <span class="stars">${stars}</span>
+              <span class="plc-rating-val">${p.rating}</span>
+              <span class="plc-rating-count">(${p.reviews} reviews)</span>
+            </div>
+            <p class="plc-desc">${p.description}</p>
+          </div>
+          <div class="plc-tags">${getTagChips(p)}</div>
+        </a>
+        <div class="plc-action-col">
+          <div class="plc-price-block">
+            <div class="plc-price">₹${p.price}</div>
+            ${discountHtml}
+            <div class="plc-stock"><i class="fas fa-check-circle"></i> In Stock</div>
+          </div>
+          <div class="plc-actions">
+            <button class="plc-add-cart" data-id="${p.id}">
+              <i class="fas fa-shopping-bag"></i> Add to Cart
+            </button>
+            <button class="plc-buy-now" data-id="${p.id}">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function getFiltered() {
+    let result = [...products];
+    if (activeCategory !== 'all') result = result.filter(p => p.category === activeCategory);
+    if (activeTag !== 'all') result = result.filter(p => p.tag === activeTag);
+    result = result.filter(p => p.price <= maxPrice);
+    result = result.filter(p => p.rating >= minRating);
+    // Sort
+    if (sortBy === 'price-asc') result.sort((a, b) => a.price - b.price);
+    else if (sortBy === 'price-desc') result.sort((a, b) => b.price - a.price);
+    else if (sortBy === 'rating') result.sort((a, b) => b.rating - a.rating);
+    else if (sortBy === 'reviews') result.sort((a, b) => b.reviews - a.reviews);
+    return result;
+  }
+
+  function render() {
+    const filtered = getFiltered();
+    countEl.textContent = filtered.length;
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="no-results">
+          <i class="fas fa-search"></i>
+          <h3>No products found</h3>
+          <p>Try adjusting your filters to see more results.</p>
+        </div>`;
+      return;
+    }
+    list.innerHTML = filtered.map(renderCard).join('');
+    // Re-observe new fade-up elements
+    list.querySelectorAll('.fade-up').forEach(el => {
+      el.classList.remove('visible');
+      observer.observe(el);
+    });
+    // Attach events
+    attachCardEvents();
+  }
+
+  function attachCardEvents() {
+    // Add to cart
+    list.querySelectorAll('.plc-add-cart').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        const id = parseInt(btn.dataset.id);
+        const p = products.find(x => x.id === id);
+        // Persist to bloomCart array
+        let bloomCart = [];
+        try { bloomCart = JSON.parse(localStorage.getItem('bloomCart')) || []; } catch(err) {}
+        const existing = bloomCart.find(i => i.id === id);
+        if (existing) { existing.qty++; } else { bloomCart.push({ id: id, qty: 1 }); }
+        localStorage.setItem('bloomCart', JSON.stringify(bloomCart));
+        cartCount++;
+        localStorage.setItem('bloomCartCount', cartCount);
+        updateBadge();
+        showToast(`${p.name} added to cart!`);
+        btn.style.background = '#22c55e';
+        btn.innerHTML = '<i class="fa fa-check"></i> Added!';
+        setTimeout(() => {
+          btn.style.background = '';
+          btn.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Cart';
+        }, 1500);
+      });
+    });
+
+    // Buy Now
+    list.querySelectorAll('.plc-buy-now').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        const id = btn.dataset.id;
+        btn.style.background = '#22c55e';
+        btn.style.color = '#fff';
+        btn.textContent = 'Going to Cart...';
+        setTimeout(() => { window.location.href = `cart.html?buyNow=${id}&qty=1`; }, 600);
+      });
+    });
+  }
+
+  // Category filters
+  document.querySelectorAll('#categoryFilters .filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#categoryFilters .filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeCategory = chip.dataset.filter;
+      render();
+    });
+  });
+
+  // Tag filters
+  document.querySelectorAll('#tagFilters .filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#tagFilters .filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeTag = chip.dataset.tag;
+      render();
+    });
+  });
+
+  // Price range
+  const priceRange = document.getElementById('priceRange');
+  const priceLabel = document.getElementById('priceLabel');
+  priceRange.addEventListener('input', () => {
+    maxPrice = parseInt(priceRange.value);
+    priceLabel.textContent = `Up to ₹${maxPrice}`;
+    render();
+  });
+
+  // Rating filters
+  document.querySelectorAll('#ratingFilters .rating-filter-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('#ratingFilters .rating-filter-item').forEach(i => i.classList.remove('active-rating'));
+      item.classList.add('active-rating');
+      minRating = parseFloat(item.dataset.rating);
+      render();
+    });
+  });
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', e => {
+    sortBy = e.target.value;
+    render();
+  });
+
+  // View toggle
+  document.getElementById('listViewBtn').addEventListener('click', () => {
+    isGridView = false;
+    list.classList.remove('grid-view');
+    document.getElementById('listViewBtn').classList.add('active');
+    document.getElementById('gridViewBtn').classList.remove('active');
+  });
+  document.getElementById('gridViewBtn').addEventListener('click', () => {
+    isGridView = true;
+    list.classList.add('grid-view');
+    document.getElementById('gridViewBtn').classList.add('active');
+    document.getElementById('listViewBtn').classList.remove('active');
+  });
+
+  // Clear filters
+  document.getElementById('clearFilters').addEventListener('click', () => {
+    activeCategory = 'all';
+    activeTag = 'all';
+    maxPrice = 200;
+    minRating = 0;
+    sortBy = 'default';
+    priceRange.value = 200;
+    priceLabel.textContent = 'Up to ₹200';
+    document.getElementById('sortSelect').value = 'default';
+    document.querySelectorAll('#categoryFilters .filter-chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+    document.querySelectorAll('#tagFilters .filter-chip').forEach((c, i) => c.classList.toggle('active', i === 0));
+    document.querySelectorAll('#ratingFilters .rating-filter-item').forEach((c, i) => c.classList.toggle('active-rating', i === 0));
+    render();
+  });
+
+  // Initial render
+  render();
+})();
+</script>
+
+<script>
+// AUTH-AWARE NAV
+(function() {
+  var bloomUser = null;
+  try { bloomUser = JSON.parse(localStorage.getItem("bloomUser")); } catch(e) {}
+  var navArea = document.getElementById("navUserArea");
+  var mobileArea = document.getElementById("mobileUserArea");
+  if (bloomUser && bloomUser.email) {
+    var name = bloomUser.name || bloomUser.email.split("@")[0];
+    var initial = name.charAt(0).toUpperCase();
+    if (navArea) navArea.innerHTML = "<a href='profile.html' style='display:flex;align-items:center;gap:9px;text-decoration:none;padding:6px 14px;border-radius:50px;border:2px solid var(--primary);background:var(--light);'><div style='width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;'>" + initial + "</div><span style='font-size:13px;font-weight:600;color:var(--secondary);'>" + name + "</span></a>";
+    if (mobileArea) mobileArea.innerHTML = "<a href='profile.html' class='btn btn-primary' style='width:fit-content;'>My Profile</a>";
+  } else {
+    if (navArea) navArea.innerHTML = "<a href='signin.html' class='btn btn-primary' style='padding:10px 22px;font-size:13px;'>Sign In</a>";
+    if (mobileArea) mobileArea.innerHTML = "<a href='signin.html' class='btn btn-primary' style='width:fit-content;'>Sign In</a>";
+  }
+})();
+</script>
+<script>
+// SYNC CART BADGE — derived from bloomCart array (single source of truth)
+(function() {
+  var cnt = 0;
+  try { cnt = (JSON.parse(localStorage.getItem('bloomCart')) || []).reduce(function(s,i){ return s + (i.qty||1); }, 0); } catch(e) {}
+  var badge = document.querySelector('.nav-badge');
+  if (badge) badge.textContent = cnt;
+})();
+</script>
+</body>
+</html>
