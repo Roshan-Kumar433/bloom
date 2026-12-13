@@ -13,7 +13,7 @@ const BloomAPI = (() => {
     || window.location.hostname === '127.0.0.1';
   const BASE = isLocal
     ? 'http://localhost:3000/api'
-    : 'https://bloom-backend-hazel.vercel.app/api';
+    : '/api';
 
   // ── Token helpers ──────────────────────────────────────────────
   function getToken()        { return localStorage.getItem('bloomToken'); }

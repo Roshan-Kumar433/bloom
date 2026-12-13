@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://bloom-backend-production-e1b68591.up.railway.app/api/$1"
+    }
+  ]
+}
