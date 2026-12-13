@@ -61,6 +61,9 @@ router.post(
       });
     } catch (err) {
       console.error('Register error:', err);
+      if (['ECONNREFUSED', 'ENOTFOUND', 'ETIMEDOUT'].includes(err.code)) {
+        return res.status(503).json({ success: false, message: 'Database unavailable. Configure DB_HOST and MySQL credentials.' });
+      }
       res.status(500).json({ success: false, message: 'Server error. Please try again.' });
     }
   }
@@ -110,6 +113,9 @@ router.post(
       });
     } catch (err) {
       console.error('Login error:', err);
+      if (['ECONNREFUSED', 'ENOTFOUND', 'ETIMEDOUT'].includes(err.code)) {
+        return res.status(503).json({ success: false, message: 'Database unavailable. Configure DB_HOST and MySQL credentials.' });
+      }
       res.status(500).json({ success: false, message: 'Server error. Please try again.' });
     }
   }
