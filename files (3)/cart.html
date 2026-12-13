@@ -592,6 +592,27 @@
   </div>
 </footer>
 
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,0.55);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:20px;max-width:500px;width:100%;padding:28px;box-shadow:0 24px 60px rgba(15,23,42,0.25);position:relative;max-height:90vh;overflow-y:auto;">
+    <button type="button" id="closeCheckoutModal" aria-label="Close checkout" style="position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px;"><i class="fas fa-times"></i></button>
+    <h2 style="font-family:'Playfair Display',serif;font-size:24px;color:var(--secondary);margin-bottom:6px;">Checkout</h2>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:20px;">Enter your delivery address to complete your order.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="grid-column:1/-1;"><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Full Name</label><input id="coName" type="text" placeholder="Your full name" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;" /></div>
+      <div style="grid-column:1/-1;"><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Street Address</label><input id="coLine1" type="text" placeholder="House/Flat No., Street, Area" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;" /></div>
+      <div><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">City</label><input id="coCity" type="text" placeholder="City" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;" /></div>
+      <div><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">State</label><input id="coState" type="text" placeholder="State" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;" /></div>
+      <div><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">PIN Code</label><input id="coPincode" type="text" placeholder="600040" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;" /></div>
+      <div><label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Payment Method</label><select id="coPayment" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;"><option value="cod">Cash on Delivery</option><option value="razorpay">Razorpay Online</option></select></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:22px;">
+      <button type="button" id="confirmOrderBtn" class="btn btn-primary" style="flex:1;"><i class="fas fa-lock"></i> Place Order</button>
+      <button type="button" id="cancelCheckoutBtn" class="btn btn-outline">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script src="bloom-api.js"></script>
 <script src="script.js"></script>
 <script>
@@ -817,6 +838,12 @@
   });
 
   // ── CHECKOUT ──
+  const checkoutModal = document.getElementById('checkoutModal');
+  function closeCheckout() { checkoutModal.style.display = 'none'; }
+  document.getElementById('closeCheckoutModal').addEventListener('click', closeCheckout);
+  document.getElementById('cancelCheckoutBtn').addEventListener('click', closeCheckout);
+  checkoutModal.addEventListener('click', e => { if (e.target === checkoutModal) closeCheckout(); });
+
   document.getElementById('checkoutBtn').addEventListener('click', () => {
     if (cart.length === 0) { showToast('Your cart is empty!'); return; }
     if (!BloomAPI.isLoggedIn()) {
@@ -824,8 +851,53 @@
       setTimeout(() => { window.location.href = 'signin.html?redirect=cart.html'; }, 1200);
       return;
     }
-    showToast('Redirecting to secure checkout… 🔒');
-    setTimeout(() => { window.location.href = 'checkout.html'; }, 1200);
+    const u = BloomAPI.currentUser();
+    if (u && u.name && !document.getElementById('coName').value) {
+      document.getElementById('coName').value = u.name;
+    }
+    checkoutModal.style.display = 'flex';
+  });
+
+  document.getElementById('confirmOrderBtn').addEventListener('click', async () => {
+    const name = document.getElementById('coName').value.trim();
+    const line1 = document.getElementById('coLine1').value.trim();
+    const city = document.getElementById('coCity').value.trim();
+    const state = document.getElementById('coState').value.trim();
+    const pincode = document.getElementById('coPincode').value.trim();
+    const paymentMethod = document.getElementById('coPayment').value;
+    if (!name || !line1 || !city || !state || !pincode) {
+      showToast('Please fill in all shipping address fields.');
+      return;
+    }
+    const shippingAddress = { name, line1, city, state, pincode, country: 'India' };
+    const btn = document.getElementById('confirmOrderBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Placing Order…';
+    try {
+      if (paymentMethod === 'cod') {
+        const res = await BloomAPI.placeOrder(shippingAddress, 'cod');
+        cart = [];
+        renderCart();
+        closeCheckout();
+        showToast(`Order #${res.order.id} placed successfully! 🎉`);
+      } else {
+        await BloomAPI.checkout(
+          shippingAddress,
+          ({ bloom_order_id }) => {
+            cart = [];
+            renderCart();
+            closeCheckout();
+            showToast(`Order #${bloom_order_id} confirmed! 🎉`);
+          },
+          (errMsg) => { showToast(errMsg || 'Payment failed.'); }
+        );
+      }
+    } catch (err) {
+      showToast(err.message || 'Failed to place order.');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-lock"></i> Place Order';
+    }
   });
 
   // ── NAVBAR + MOBILE ──

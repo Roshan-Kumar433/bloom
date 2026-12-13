@@ -41,7 +41,13 @@ router.put(
   ],
   async (req, res) => {
     const errors = validationResult(req);
-    if (!errors.isEmpty()) return res.status(422).json({ success: false, errors: errors.array() });
+    if (!errors.isEmpty()) {
+      return res.status(422).json({
+        success: false,
+        message: errors.array()[0].msg,
+        errors: errors.array(),
+      });
+    }
 
     const allowed = ['name', 'phone', 'avatar_url'];
     const fields  = [];
@@ -76,7 +82,13 @@ router.put(
   ],
   async (req, res) => {
     const errors = validationResult(req);
-    if (!errors.isEmpty()) return res.status(422).json({ success: false, errors: errors.array() });
+    if (!errors.isEmpty()) {
+      return res.status(422).json({
+        success: false,
+        message: errors.array()[0].msg,
+        errors: errors.array(),
+      });
+    }
 
     try {
       const [rows] = await db.query('SELECT password_hash FROM users WHERE id = ?', [req.user.id]);

@@ -745,26 +745,28 @@
   function attachCardEvents() {
     // Add to cart
     list.querySelectorAll('.plc-add-cart').forEach(btn => {
-      btn.addEventListener('click', e => {
+      btn.addEventListener('click', async e => {
         e.preventDefault();
         const id = parseInt(btn.dataset.id);
         const p = products.find(x => x.id === id);
-        // Persist to bloomCart array
-        let bloomCart = [];
-        try { bloomCart = JSON.parse(localStorage.getItem('bloomCart')) || []; } catch(err) {}
-        const existing = bloomCart.find(i => i.id === id);
-        if (existing) { existing.qty++; } else { bloomCart.push({ id: id, qty: 1 }); }
-        localStorage.setItem('bloomCart', JSON.stringify(bloomCart));
-        cartCount++;
-        localStorage.setItem('bloomCartCount', cartCount);
-        updateBadge();
-        showToast(`${p.name} added to cart!`);
-        btn.style.background = '#22c55e';
-        btn.innerHTML = '<i class="fa fa-check"></i> Added!';
-        setTimeout(() => {
-          btn.style.background = '';
-          btn.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Cart';
-        }, 1500);
+        if (!window.BloomAPI || !BloomAPI.isLoggedIn()) {
+          window.location.href = 'signin.html?redirect=all-products.html';
+          return;
+        }
+        try {
+          await BloomAPI.addToCart(id, 1);
+          cartCount++;
+          updateBadge();
+          showToast(`${p.name} added to cart!`);
+          btn.style.background = '#22c55e';
+          btn.innerHTML = '<i class="fa fa-check"></i> Added!';
+          setTimeout(() => {
+            btn.style.background = '';
+            btn.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Cart';
+          }, 1500);
+        } catch(err) {
+          showToast(err.message || 'Failed to add to cart. Please try again.');
+        }
       });
     });
 

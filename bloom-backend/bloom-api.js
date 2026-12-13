@@ -8,7 +8,10 @@
  */
 
 const BloomAPI = (() => {
-  const BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  const isLocal = window.location.protocol === 'file:'
+    || window.location.hostname === 'localhost'
+    || window.location.hostname === '127.0.0.1';
+  const BASE = isLocal
     ? 'http://localhost:3000/api'
     : 'https://bloom-backend-hazel.vercel.app/api';
 
@@ -27,9 +30,19 @@ const BloomAPI = (() => {
   async function request(method, path, body) {
     const opts = { method, headers: authHeaders() };
     if (body) opts.body = JSON.stringify(body);
-    const res  = await fetch(`${BASE}${path}`, opts);
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || `Request failed (${res.status})`);
+    let res;
+    try {
+      res = await fetch(`${BASE}${path}`, opts);
+    } catch (err) {
+      throw new Error(`Unable to connect to the backend server (${BASE}). Please ensure the API server is running and reachable.`);
+    }
+    const text = await res.text();
+    let data = {};
+    try { data = text ? JSON.parse(text) : {}; } catch {}
+    if (!res.ok) {
+      const msg = data.message || (Array.isArray(data.errors) && data.errors[0]?.msg) || `Request failed (${res.status})`;
+      throw new Error(msg);
+    }
     return data;
   }
 

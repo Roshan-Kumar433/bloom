@@ -11,7 +11,7 @@ router.get('/', async (req, res) => {
   try {
     const [items] = await db.query(
       `SELECT wi.id, wi.added_at,
-              p.id AS product_id, p.name, p.price, p.old_price, p.image, p.rating, p.tag
+              p.id AS product_id, p.name, p.category, p.price, p.old_price, p.image, p.rating, p.reviews, p.tag
        FROM wishlist_items wi
        JOIN products p ON p.id = wi.product_id
        WHERE wi.user_id = ?

@@ -613,15 +613,15 @@
       <div class="stats-grid">
         <div class="stat-card" onclick="showSection('orders')" style="cursor:pointer;">
           <div class="stat-icon blue"><i class="fas fa-box"></i></div>
-          <div><div class="stat-num">12</div><div class="stat-label">Total Orders</div></div>
+          <div><div class="stat-num" id="totalOrdersStat">0</div><div class="stat-label">Total Orders</div></div>
         </div>
         <div class="stat-card" onclick="showSection('wishlist')" style="cursor:pointer;">
           <div class="stat-icon orange"><i class="far fa-heart"></i></div>
-          <div><div class="stat-num">4</div><div class="stat-label">Wishlist Items</div></div>
+          <div><div class="stat-num" id="wishlistCountStat">0</div><div class="stat-label">Wishlist Items</div></div>
         </div>
         <div class="stat-card" onclick="showSection('cart')" style="cursor:pointer;">
           <div class="stat-icon green"><i class="fas fa-shopping-bag"></i></div>
-          <div><div class="stat-num">2</div><div class="stat-label">Cart Items</div></div>
+          <div><div class="stat-num" id="cartCountStat">0</div><div class="stat-label">Cart Items</div></div>
         </div>
         <div class="stat-card" onclick="showSection('rewards')" style="cursor:pointer;">
           <div class="stat-icon purple"><i class="fas fa-star"></i></div>
@@ -632,34 +632,7 @@
       <!-- Recent Orders Quick View -->
       <div class="dash-panel">
         <div class="dash-panel-title"><i class="fas fa-box"></i> Recent Orders</div>
-        <div class="order-card">
-          <div class="order-header">
-            <div><div class="order-id">#BLM-20240523</div><div class="order-date">23 May 2024</div></div>
-            <span class="order-status status-delivered">✓ Delivered</span>
-          </div>
-          <div class="order-product">
-            <img src="images/product2.png" class="order-img" alt="UrbanEdge Dark" />
-            <div class="order-info">
-              <div class="order-name">UrbanEdge Dark</div>
-              <div class="order-meta">Size: UK 9 &nbsp;·&nbsp; Qty: 1</div>
-            </div>
-            <div class="order-price">₹109</div>
-          </div>
-        </div>
-        <div class="order-card">
-          <div class="order-header">
-            <div><div class="order-id">#BLM-20240518</div><div class="order-date">18 May 2024</div></div>
-            <span class="order-status status-shipped">📦 Shipped</span>
-          </div>
-          <div class="order-product">
-            <img src="images/product1.png" class="order-img" alt="AeroRun Pro X" />
-            <div class="order-info">
-              <div class="order-name">AeroRun Pro X</div>
-              <div class="order-meta">Size: UK 10 &nbsp;·&nbsp; Qty: 1</div>
-            </div>
-            <div class="order-price">₹129</div>
-          </div>
-        </div>
+        <div id="recentOrdersContainer"></div>
         <div style="text-align:center;margin-top:16px;">
           <button class="btn btn-outline" onclick="showSection('orders')" style="padding:10px 28px;font-size:13px;">View All Orders</button>
         </div>
@@ -771,90 +744,7 @@
     <section class="dash-section" id="section-orders">
       <div class="dash-panel">
         <div class="dash-panel-title"><i class="fas fa-box"></i> My Orders</div>
-
-        <!-- Order 1 -->
-        <div class="order-card">
-          <div class="order-header">
-            <div><div class="order-id">#BLM-20240523</div><div class="order-date">23 May 2024</div></div>
-            <span class="order-status status-delivered">✓ Delivered</span>
-          </div>
-          <div class="order-product">
-            <img src="images/product2.png" class="order-img" alt="UrbanEdge Dark" />
-            <div class="order-info">
-              <div class="order-name">UrbanEdge Dark</div>
-              <div class="order-meta">Size: UK 9 &nbsp;·&nbsp; Qty: 1 &nbsp;·&nbsp; Lifestyle</div>
-            </div>
-            <div class="order-price">₹109</div>
-          </div>
-          <div class="order-actions">
-            <button class="btn-order primary">Track Order</button>
-            <button class="btn-order">Buy Again</button>
-            <button class="btn-order"><i class="fas fa-file-invoice"></i> Invoice</button>
-            <button class="btn-order">Return Product</button>
-          </div>
-        </div>
-
-        <!-- Order 2 -->
-        <div class="order-card">
-          <div class="order-header">
-            <div><div class="order-id">#BLM-20240518</div><div class="order-date">18 May 2024</div></div>
-            <span class="order-status status-shipped">📦 Shipped</span>
-          </div>
-          <div class="order-product">
-            <img src="images/product1.png" class="order-img" alt="AeroRun Pro X" />
-            <div class="order-info">
-              <div class="order-name">AeroRun Pro X</div>
-              <div class="order-meta">Size: UK 10 &nbsp;·&nbsp; Qty: 1 &nbsp;·&nbsp; Running</div>
-            </div>
-            <div class="order-price">₹129</div>
-          </div>
-          <div class="order-actions">
-            <button class="btn-order primary">Track Order</button>
-            <button class="btn-order danger">Cancel Order</button>
-            <button class="btn-order"><i class="fas fa-file-invoice"></i> Invoice</button>
-          </div>
-        </div>
-
-        <!-- Order 3 -->
-        <div class="order-card">
-          <div class="order-header">
-            <div><div class="order-id">#BLM-20240512</div><div class="order-date">12 May 2024</div></div>
-            <span class="order-status status-processing">⏳ Processing</span>
-          </div>
-          <div class="order-product">
-            <img src="images/product4.png" class="order-img" alt="NeonBoost Elite" />
-            <div class="order-info">
-              <div class="order-name">NeonBoost Elite</div>
-              <div class="order-meta">Size: UK 9 &nbsp;·&nbsp; Qty: 2 &nbsp;·&nbsp; Running</div>
-            </div>
-            <div class="order-price">₹178</div>
-          </div>
-          <div class="order-actions">
-            <button class="btn-order primary">Track Order</button>
-            <button class="btn-order danger">Cancel Order</button>
-            <button class="btn-order"><i class="fas fa-file-invoice"></i> Invoice</button>
-          </div>
-        </div>
-
-        <!-- Order 4 -->
-        <div class="order-card">
-          <div class="order-header">
-            <div><div class="order-id">#BLM-20240501</div><div class="order-date">01 May 2024</div></div>
-            <span class="order-status status-returned">↩ Returned</span>
-          </div>
-          <div class="order-product">
-            <img src="images/product3.png" class="order-img" alt="Court Classic Navy" />
-            <div class="order-info">
-              <div class="order-name">Court Classic Navy</div>
-              <div class="order-meta">Size: UK 8 &nbsp;·&nbsp; Qty: 1 &nbsp;·&nbsp; Basketball</div>
-            </div>
-            <div class="order-price">₹99</div>
-          </div>
-          <div class="order-actions">
-            <button class="btn-order">Buy Again</button>
-            <button class="btn-order">Write Review</button>
-          </div>
-        </div>
+        <div id="ordersListContainer"></div>
       </div>
     </section>
 
@@ -1006,36 +896,7 @@
     <section class="dash-section" id="section-addresses">
       <div class="dash-panel">
         <div class="dash-panel-title"><i class="fas fa-map-marker-alt"></i> Saved Addresses</div>
-        <div class="address-grid">
-          <div class="address-card default">
-            <span class="address-default-badge">Default</span>
-            <div class="address-name">Alex Johnson</div>
-            <div class="address-text">
-              📱 +91 98765 43210<br>
-              42, MG Road, Anna Nagar<br>
-              Chennai, Tamil Nadu – 600040<br>
-              India
-            </div>
-            <div class="address-actions">
-              <button class="btn-addr" onclick="openModal('editAddrModal')"><i class="fas fa-pencil"></i> Edit</button>
-              <button class="btn-addr">Set Default</button>
-              <button class="btn-addr danger"><i class="fas fa-trash"></i></button>
-            </div>
-          </div>
-          <div class="address-card">
-            <div class="address-name">Alex Johnson (Office)</div>
-            <div class="address-text">
-              📱 +91 88888 77777<br>
-              15, IT Park, OMR<br>
-              Chennai, Tamil Nadu – 600097<br>
-              India
-            </div>
-            <div class="address-actions">
-              <button class="btn-addr" onclick="openModal('editAddrModal')"><i class="fas fa-pencil"></i> Edit</button>
-              <button class="btn-addr">Set Default</button>
-              <button class="btn-addr danger"><i class="fas fa-trash"></i></button>
-            </div>
-          </div>
+        <div class="address-grid" id="addressGrid">
           <div class="add-address-card" onclick="openModal('addAddrModal')">
             <i class="fas fa-plus-circle"></i>
             <span>Add New Address</span>
@@ -1363,18 +1224,18 @@
     </div>
     <div class="form-group" style="margin-bottom:14px;">
       <label>Current Password</label>
-      <input type="password" placeholder="Enter current password" />
+      <input type="password" id="cpCurrent" placeholder="Enter current password" />
     </div>
     <div class="form-group" style="margin-bottom:14px;">
       <label>New Password</label>
-      <input type="password" placeholder="At least 8 characters" />
+      <input type="password" id="cpNew" placeholder="At least 6 characters" />
     </div>
     <div class="form-group" style="margin-bottom:24px;">
       <label>Confirm New Password</label>
-      <input type="password" placeholder="Repeat new password" />
+      <input type="password" id="cpConfirm" placeholder="Repeat new password" />
     </div>
     <div class="form-actions">
-      <button class="btn btn-primary" onclick="closeModal('changePassModal');showToastMsg('Password updated! 🔒')">Update Password</button>
+      <button class="btn btn-primary" onclick="updatePassword()">Update Password</button>
       <button class="btn btn-outline" onclick="closeModal('changePassModal')">Cancel</button>
     </div>
   </div>
@@ -1388,16 +1249,15 @@
       <button class="modal-close" onclick="closeModal('addAddrModal')"><i class="fas fa-times"></i></button>
     </div>
     <div class="profile-form-grid" style="grid-template-columns:1fr 1fr;">
-      <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" /></div>
-      <div class="form-group"><label>Mobile Number</label><input type="tel" placeholder="+91 XXXXX XXXXX" /></div>
-      <div class="form-group" style="grid-column:1/-1;"><label>Street Address</label><input type="text" placeholder="House/Flat No., Street, Area" /></div>
-      <div class="form-group"><label>City</label><input type="text" placeholder="City" /></div>
-      <div class="form-group"><label>State</label><input type="text" placeholder="State" /></div>
-      <div class="form-group"><label>PIN Code</label><input type="text" placeholder="6-digit PIN" /></div>
-      <div class="form-group"><label>Country</label><select><option>India</option><option>United States</option><option>UK</option></select></div>
+      <div class="form-group"><label>Label</label><input type="text" id="addrLabel" placeholder="Home / Office" value="Home" /></div>
+      <div class="form-group"><label>Country</label><select id="addrCountry"><option>India</option><option>United States</option><option>UK</option></select></div>
+      <div class="form-group" style="grid-column:1/-1;"><label>Street Address</label><input type="text" id="addrLine1" placeholder="House/Flat No., Street, Area" /></div>
+      <div class="form-group"><label>City</label><input type="text" id="addrCity" placeholder="City" /></div>
+      <div class="form-group"><label>State</label><input type="text" id="addrState" placeholder="State" /></div>
+      <div class="form-group"><label>PIN Code</label><input type="text" id="addrPincode" placeholder="6-digit PIN" /></div>
     </div>
     <div class="form-actions" style="margin-top:20px;">
-      <button class="btn btn-primary" onclick="closeModal('addAddrModal');showToastMsg('Address saved! 📍')">Save Address</button>
+      <button class="btn btn-primary" onclick="saveNewAddress()">Save Address</button>
       <button class="btn btn-outline" onclick="closeModal('addAddrModal')">Cancel</button>
     </div>
   </div>
@@ -1483,7 +1343,58 @@
   document.getElementById('profileAvatarLarge').textContent = uInitial;
 
   // Then load fresh data from server
-  (async function loadProfile() {
+  function renderAddresses(addresses) {
+    const grid = document.getElementById('addressGrid');
+    if (!grid) return;
+    const cards = (addresses || []).map(a => `
+      <div class="address-card ${a.is_default ? 'default' : ''}">
+        ${a.is_default ? '<span class="address-default-badge">Default</span>' : ''}
+        <div class="address-name">${a.label || 'Home'}</div>
+        <div class="address-text">
+          ${a.line1}<br>
+          ${a.city}, ${a.state} – ${a.pincode}<br>
+          ${a.country || 'India'}
+        </div>
+        <div class="address-actions">
+          <button class="btn-addr danger" onclick="removeAddress(${a.id})"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    `).join('');
+    grid.innerHTML = cards + `
+      <div class="add-address-card" onclick="openModal('addAddrModal')">
+        <i class="fas fa-plus-circle"></i>
+        <span>Add New Address</span>
+      </div>`;
+  }
+
+  function renderOrders(orders) {
+    const recentEl = document.getElementById('recentOrdersContainer');
+    const listEl   = document.getElementById('ordersListContainer');
+    const html = (orders && orders.length)
+      ? orders.map(o => `
+          <div class="order-card">
+            <div class="order-header">
+              <div><div class="order-id">#BLM-${o.id}</div><div class="order-date">${new Date(o.created_at).toLocaleDateString()}</div></div>
+              <span class="order-status status-${o.status}">${o.status}</span>
+            </div>
+            <div class="order-product">
+              <div class="order-info">
+                <div class="order-name">${(o.items || []).map(i => `${i.product_name} ×${i.qty}`).join(', ') || 'Order items'}</div>
+                <div class="order-meta">Payment: ${o.payment_method || 'razorpay'}</div>
+              </div>
+              <div class="order-price">₹${Number(o.total).toFixed(2)}</div>
+            </div>
+            ${['pending', 'confirmed'].includes(o.status) ? `<div class="order-actions"><button class="btn-order danger" onclick="cancelUserOrder(${o.id})">Cancel Order</button></div>` : ''}
+          </div>
+        `).join('')
+      : '<p style="color:var(--text-light);font-size:14px;">No orders placed yet.</p>';
+    if (recentEl) recentEl.innerHTML = (orders && orders.length) ? html : '<p style="color:var(--text-light);font-size:14px;">No orders placed yet.</p>';
+    if (listEl) listEl.innerHTML = html;
+    const totalStat = document.getElementById('totalOrdersStat');
+    if (totalStat) totalStat.textContent = orders ? orders.length : 0;
+  }
+
+  async function loadDashboardData() {
     try {
       const data = await BloomAPI.getProfile();
       const p = data.profile;
@@ -1500,8 +1411,81 @@
       document.getElementById('profileName').textContent = name;
       document.getElementById('profileEmailDisp').textContent = p.email;
       document.getElementById('profileAvatarLarge').textContent = initial;
+      renderAddresses(data.addresses || []);
     } catch(e) {}
-  })();
+    try {
+      const ordersRes = await BloomAPI.getOrders();
+      renderOrders(ordersRes.orders || []);
+    } catch(e) {}
+    try {
+      const wlRes = await BloomAPI.getWishlist();
+      const el = document.getElementById('wishlistCountStat');
+      if (el) el.textContent = wlRes.count || 0;
+    } catch(e) {}
+    try {
+      const cartRes = await BloomAPI.getCart();
+      const el = document.getElementById('cartCountStat');
+      if (el) el.textContent = cartRes.count || 0;
+    } catch(e) {}
+  }
+  loadDashboardData();
+
+  async function updatePassword() {
+    const current = document.getElementById('cpCurrent').value;
+    const next_   = document.getElementById('cpNew').value;
+    const confirm = document.getElementById('cpConfirm').value;
+    if (!current || !next_) return showToastMsg('Please enter current and new password.');
+    if (next_.length < 6) return showToastMsg('New password must be at least 6 characters.');
+    if (next_ !== confirm) return showToastMsg('New passwords do not match.');
+    try {
+      await BloomAPI.changePassword(current, next_);
+      closeModal('changePassModal');
+      document.getElementById('cpCurrent').value = '';
+      document.getElementById('cpNew').value = '';
+      document.getElementById('cpConfirm').value = '';
+      showToastMsg('Password updated! 🔒');
+    } catch(err) {
+      showToastMsg(err.message || 'Failed to update password.');
+    }
+  }
+
+  async function saveNewAddress() {
+    const label   = document.getElementById('addrLabel').value.trim() || 'Home';
+    const line1   = document.getElementById('addrLine1').value.trim();
+    const city    = document.getElementById('addrCity').value.trim();
+    const state   = document.getElementById('addrState').value.trim();
+    const pincode = document.getElementById('addrPincode').value.trim();
+    const country = document.getElementById('addrCountry').value;
+    if (!line1 || !city || !state || !pincode) return showToastMsg('Please fill all address fields.');
+    try {
+      await BloomAPI.addAddress({ label, line1, city, state, pincode, country, is_default: true });
+      closeModal('addAddrModal');
+      showToastMsg('Address saved! 📍');
+      loadDashboardData();
+    } catch(err) {
+      showToastMsg(err.message || 'Failed to save address.');
+    }
+  }
+
+  async function removeAddress(id) {
+    try {
+      await BloomAPI.deleteAddress(id);
+      showToastMsg('Address deleted.');
+      loadDashboardData();
+    } catch(err) {
+      showToastMsg(err.message || 'Failed to delete address.');
+    }
+  }
+
+  async function cancelUserOrder(id) {
+    try {
+      await BloomAPI.cancelOrder(id);
+      showToastMsg('Order cancelled.');
+      loadDashboardData();
+    } catch(err) {
+      showToastMsg(err.message || 'Failed to cancel order.');
+    }
+  }
 
   // ── SECTION NAVIGATION ──
   function showSection(id) {

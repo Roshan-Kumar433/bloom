@@ -407,16 +407,19 @@
   document.getElementById('searchBtn').addEventListener('click', () => renderCards(getFiltered()));
   searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') renderCards(getFiltered()); });
 
-  function addSearchCart(id, name) {
-    let bloomCart = [];
-    try { bloomCart = JSON.parse(localStorage.getItem('bloomCart')) || []; } catch {}
-    const ex = bloomCart.find(i => i.id === id);
-    if (ex) ex.qty++; else bloomCart.push({ id, qty: 1 });
-    localStorage.setItem('bloomCart', JSON.stringify(bloomCart));
-    const cnt = bloomCart.reduce((s, i) => s + (i.qty || 1), 0);
-    localStorage.setItem('bloomCartCount', cnt);
-    document.querySelector('.nav-badge').textContent = cnt;
-    showToast(`${name} added to cart!`);
+  async function addSearchCart(id, name) {
+    if (!window.BloomAPI || !BloomAPI.isLoggedIn()) {
+      window.location.href = 'signin.html?redirect=search.html';
+      return;
+    }
+    try {
+      await BloomAPI.addToCart(id, 1);
+      cartCount++;
+      updateBadge();
+      showToast(`${name} added to cart!`);
+    } catch(err) {
+      showToast(err.message || 'Failed to add to cart.');
+    }
   }
 
   // Initial render

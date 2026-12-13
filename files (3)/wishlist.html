@@ -338,7 +338,7 @@
       const tagClass = p.tag === 'sale' ? 'sale-badge' : '';
       const tagBg    = p.tag === 'top' ? 'style="background:#0f172a;"' : '';
       const oldPrice = p.old_price ? `<span class="product-price-old">₹${p.old_price}</span>` : '';
-      const fullStars = Math.round(p.rating);
+      const fullStars = Math.round(Number(p.rating) || 0);
       const stars = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
       return `
         <div class="wishlist-card" data-id="${p.id}">
@@ -359,7 +359,7 @@
             <div><span class="product-price">₹${p.price}</span>${oldPrice}</div>
           </div>
           <div class="card-actions">
-            <button class="btn-add-cart" onclick="addItemToCart(${p.product_id},'${p.name}')">
+            <button class="btn-add-cart" data-product-id="${p.product_id}" data-name="${String(p.name || '').replace(/"/g, '&quot;')}" onclick="addItemToCart(+this.dataset.productId, this.dataset.name)">
               <i class="fas fa-shopping-bag"></i> Add to Cart
             </button>
             <button class="btn-view" onclick="location.href='product.html?id=${p.product_id}'">

@@ -419,7 +419,7 @@
             I agree to the <a href="#" style="color:var(--primary);">Terms &amp; Conditions</a>
           </label>
 
-          <button class="auth-submit" onclick="handleSignUp()">
+          <button class="auth-submit" id="signupBtn" onclick="handleSignUp()">
             <i class="fas fa-user-plus"></i> Create Account
           </button>
 
@@ -535,7 +535,7 @@
     if (!agreed) { showToast('Please agree to the Terms & Conditions'); return; }
     if (!valid) return;
 
-    const btn = document.querySelector('.auth-submit');
+    const btn = document.getElementById('signupBtn');
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account…';
 
@@ -543,7 +543,7 @@
       const data = await BloomAPI.register(name, email, pass);
       showSuccess(`Account created! Welcome to Bloom, ${data.user.name} 🎉`);
       const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
-      setTimeout(() => { window.location.href = redirectTo; }, 2000);
+      setTimeout(() => { window.location.href = redirectTo; }, 1500);
     } catch (err) {
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
@@ -553,18 +553,18 @@
 
   // ── SOCIAL LOGIN ──
   function socialLogin(provider) {
-    showToast(`Connecting to ${provider}…`);
-    setTimeout(() => {
-      showSuccess(`Signed in with ${provider}! Redirecting…`);
-      const redirectTo = new URLSearchParams(window.location.search).get('redirect') || 'index.html';
-      setTimeout(() => { window.location.href = redirectTo; }, 1500);
-    }, 900);
+    showToast(`${provider} login is not configured yet. Please sign in or create an account with email.`);
   }
 
   // Enter key support
   ['signinEmail','signinPass'].forEach(id => {
     document.getElementById(id).addEventListener('keydown', e => {
       if (e.key === 'Enter') handleSignIn();
+    });
+  });
+  ['signupName','signupEmail','signupPass','signupConfirm'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSignUp();
     });
   });
 </script>

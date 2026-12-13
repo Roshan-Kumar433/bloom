@@ -367,7 +367,8 @@ if (productDetailSection && relatedSection) {
   document.getElementById('addToCartBtn').addEventListener('click', async () => {
     const qty = parseInt(qtyInput.value);
     if (!window.BloomAPI || !BloomAPI.isLoggedIn()) {
-      window.location.href = 'signin.html?redirect=' + window.location.pathname.split('/').pop();
+      const currentPage = (window.location.pathname.split('/').pop() || 'product.html') + window.location.search;
+      window.location.href = 'signin.html?redirect=' + encodeURIComponent(currentPage);
       return;
     }
     try {
@@ -420,7 +421,8 @@ if (productDetailSection && relatedSection) {
 
   wishlistBtn.addEventListener('click', async () => {
     if (!window.BloomAPI || !BloomAPI.isLoggedIn()) {
-      window.location.href = 'signin.html?redirect=' + window.location.pathname.split('/').pop();
+      const currentPage = (window.location.pathname.split('/').pop() || 'product.html') + window.location.search;
+      window.location.href = 'signin.html?redirect=' + encodeURIComponent(currentPage);
       return;
     }
     try {

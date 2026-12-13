@@ -376,7 +376,7 @@
     let cnt = parseInt(localStorage.getItem('bloomCartCount')) || 0;
     cnt++;
     localStorage.setItem('bloomCartCount', cnt);
-    document.querySelector('.nav-badge').textContent = cnt;
+    document.querySelectorAll('.nav-badge').forEach(b => b.textContent = cnt);
     showToast(`${name} added to cart!`);
   }
 
@@ -399,7 +399,7 @@
     let cnt = parseInt(localStorage.getItem('bloomCartCount')) || 0;
     cnt += ids.length;
     localStorage.setItem('bloomCartCount', cnt);
-    document.querySelector('.nav-badge').textContent = cnt;
+    document.querySelectorAll('.nav-badge').forEach(b => b.textContent = cnt);
     showToast(`${ids.length} items added to cart! 🛍️`);
   });
 
